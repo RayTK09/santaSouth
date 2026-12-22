@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dximp2lx07qxl" path="res://models/room/mainRoom.glb" id="1_2sapw"]
 [ext_resource type="Material" path="res://models/materials/darkWood/Wood066_1K-JPG.tres" id="2_1o7w0"]
-[ext_resource type="Material" path="res://models/materials/lightWood/Wood083A_1K-JPG.tres" id="3_14vbd"]
-[ext_resource type="Material" path="res://models/materials/drywall/Wallpaper001A_1K-JPG.tres" id="4_oh7aw"]
+[ext_resource type="Script" uid="uid://c11ueqpfygd1f" path="res://scripts/roomScripts/playerRoomAnimationController.gd" id="2_oh7aw"]
+[ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://models/materials/lightWood/Wood083A_1K-JPG.tres" id="3_14vbd"]
+[ext_resource type="Material" uid="uid://wclwx01e3170" path="res://models/materials/drywall/Wallpaper001A_1K-JPG.tres" id="4_oh7aw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr6xb"]
 albedo_color = Color(0.43134022, 0.43134025, 0.43134025, 1)
@@ -168,7 +169,14 @@ _data = {
 &"closet close": SubResource("Animation_etlv3")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57hns"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xd2h4"]
+size = Vector2(81, 44)
+
 [node name="mainRoom" unique_id=527923921 instance=ExtResource("1_2sapw")]
+script = ExtResource("2_oh7aw")
 
 [node name="Cube_001" parent="." index="1" unique_id=461362496]
 material_override = SubResource("StandardMaterial3D_yr6xb")
@@ -189,6 +197,7 @@ material_override = ExtResource("2_1o7w0")
 material_override = ExtResource("3_14vbd")
 
 [node name="Plane_001" parent="." index="7" unique_id=1644935601]
+transform = Transform3D(6, 0, 0, 0, 0, -5, 0, 1, 0, 1.8149586, 0, -4)
 material_override = ExtResource("4_oh7aw")
 
 [node name="Plane_002" parent="." index="8" unique_id=425261237]
@@ -250,3 +259,13 @@ mesh = SubResource("BoxMesh_oh7aw")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="17" unique_id=659580266]
 libraries/ = SubResource("AnimationLibrary_4r2g7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="18" unique_id=1770291050]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 19)
+material_override = SubResource("StandardMaterial3D_57hns")
+mesh = SubResource("PlaneMesh_xd2h4")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." index="19" unique_id=1583380991]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -17, 0, -2)
+material_override = SubResource("StandardMaterial3D_57hns")
+mesh = SubResource("PlaneMesh_xd2h4")
