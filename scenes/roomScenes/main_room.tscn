@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://ghuuumoc78fm"]
+
+[ext_resource type="PackedScene" uid="uid://dximp2lx07qxl" path="res://models/room/mainRoom.glb" id="1_2sapw"]
+[ext_resource type="Material" path="res://models/materials/darkWood/Wood066_1K-JPG.tres" id="2_1o7w0"]
+[ext_resource type="Material" path="res://models/materials/lightWood/Wood083A_1K-JPG.tres" id="3_14vbd"]
+[ext_resource type="Material" path="res://models/materials/drywall/Wallpaper001A_1K-JPG.tres" id="4_oh7aw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr6xb"]
+albedo_color = Color(0.43134022, 0.43134025, 0.43134025, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1o7w0"]
+albedo_color = Color(0.26293245, 0.26293245, 0.26293245, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8tdto"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lb2yw"]
+size = Vector2(0.877, 1.475)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yr6xb"]
+size = Vector3(0.09, 3.4437866, 2.069458)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14vbd"]
+size = Vector3(0.09, 3.4437866, 0.60581815)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hqurk"]
+size = Vector3(0.09, 3.4437866, 0.61103517)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oh7aw"]
+size = Vector3(0.09, 3.4437866, 0.60419923)
+
+[sub_resource type="Animation" id="Animation_hqurk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.56834644, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("rightClosetDoor:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.56897736, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("leftClosetDoor:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.5307274, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("rightClosetDoor/right:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.0890856, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("leftClosetDoor/left:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.0890856, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2v6oa"]
+resource_name = "close door"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.56834644, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_etlv3"]
+resource_name = "closet close"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("rightClosetDoor:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.56897736, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("leftClosetDoor:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2.5307274, 0), Vector3(0, 3.1415927, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("rightClosetDoor/right:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.0890856, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("leftClosetDoor/left:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.0890856, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4r2g7"]
+_data = {
+&"RESET": SubResource("Animation_hqurk"),
+&"close door": SubResource("Animation_2v6oa"),
+&"closet close": SubResource("Animation_etlv3")
+}
+
+[node name="mainRoom" unique_id=527923921 instance=ExtResource("1_2sapw")]
+
+[node name="Cube_001" parent="." index="1" unique_id=461362496]
+material_override = SubResource("StandardMaterial3D_yr6xb")
+
+[node name="Cube_002" parent="." index="2" unique_id=1745404332]
+material_override = SubResource("StandardMaterial3D_1o7w0")
+
+[node name="Cube_003" parent="." index="3" unique_id=1755066423]
+material_override = ExtResource("2_1o7w0")
+
+[node name="Cube_004" parent="." index="4" unique_id=2101063125]
+material_override = ExtResource("2_1o7w0")
+
+[node name="Cube_006" parent="." index="5" unique_id=1822782083]
+material_override = ExtResource("2_1o7w0")
+
+[node name="Plane" parent="." index="6" unique_id=1787692695]
+material_override = ExtResource("3_14vbd")
+
+[node name="Plane_001" parent="." index="7" unique_id=1644935601]
+material_override = ExtResource("4_oh7aw")
+
+[node name="Plane_002" parent="." index="8" unique_id=425261237]
+material_override = ExtResource("4_oh7aw")
+
+[node name="Plane_003" parent="." index="9" unique_id=13387742]
+material_override = ExtResource("4_oh7aw")
+
+[node name="Plane_004" parent="." index="10" unique_id=582093261]
+material_override = ExtResource("4_oh7aw")
+
+[node name="Plane_005" parent="." index="11" unique_id=1335811542]
+material_override = ExtResource("4_oh7aw")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." index="12" unique_id=1584778509]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.5, 0)
+spot_range = 23.03217
+spot_angle = 42.889767
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="13" unique_id=1355672574]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -3.5353103, 1.5854023, 2.68288)
+material_override = SubResource("StandardMaterial3D_8tdto")
+mesh = SubResource("PlaneMesh_lb2yw")
+
+[node name="door" type="Node3D" parent="." index="14" unique_id=1769382183]
+transform = Transform3D(0.8427921, 0, 0.5382391, 0, 1, 0, -0.5382391, 0, 0.8427921, 4, 1.8000001, 3.4)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="door" index="0" unique_id=815090239]
+transform = Transform3D(0.9999995, 0, 0, 0, 1, 0, 0, 0, 0.9999995, 0.009985924, -0.037248492, -0.99698925)
+mesh = SubResource("BoxMesh_yr6xb")
+
+[node name="rightClosetDoor" type="Node3D" parent="." index="15" unique_id=1384274189]
+transform = Transform3D(0.8424524, 0, 0.5387708, 0, 1, 0, -0.5387708, 0, 0.8424524, 4.050238, 1.8, -1.1868666)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="rightClosetDoor" index="0" unique_id=1088762671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03699994, -0.25647187)
+mesh = SubResource("BoxMesh_14vbd")
+
+[node name="right" type="Node3D" parent="rightClosetDoor" index="1" unique_id=666094283]
+transform = Transform3D(0.463296, 0, -0.88620377, 0, 1, 0, 0.88620377, 0, 0.463296, 0, 0, -0.575)
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="rightClosetDoor/right" index="0" unique_id=1495609860]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, -0.03699994, -0.2960801)
+mesh = SubResource("BoxMesh_hqurk")
+
+[node name="leftClosetDoor" type="Node3D" parent="." index="16" unique_id=1292974974]
+transform = Transform3D(-0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, -0.81915206, 4.0453835, 1.8, -3.529016)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="leftClosetDoor" index="0" unique_id=58349201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.037, -0.236)
+mesh = SubResource("BoxMesh_14vbd")
+
+[node name="left" type="Node3D" parent="leftClosetDoor" index="1" unique_id=15135114]
+transform = Transform3D(0.46329612, 0, 0.88620394, 0, 1, 0, -0.88620394, 0, 0.46329612, 0, 0, -0.554)
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="leftClosetDoor/left" index="0" unique_id=382429375]
+transform = Transform3D(1, 0, 3.0553338e-13, 0, 1, 0, -3.0553338e-13, 0, 1, 2.861023e-06, -0.03699994, -0.29266262)
+mesh = SubResource("BoxMesh_oh7aw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="17" unique_id=659580266]
+libraries/ = SubResource("AnimationLibrary_4r2g7")

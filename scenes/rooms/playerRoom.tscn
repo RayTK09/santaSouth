@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bxj4d277enm6j"]
+
+[ext_resource type="PackedScene" uid="uid://ghuuumoc78fm" path="res://scenes/roomScenes/main_room.tscn" id="1_p1j8t"]
+
+[node name="Room" type="Node3D" unique_id=993962465]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=300158108]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.6, 2.7)
+
+[node name="mainRoom" parent="." unique_id=527923921 instance=ExtResource("1_p1j8t")]
+
+[node name="travelPoints" type="Node" parent="." unique_id=623300136]
+
+[node name="Node3D" type="Node3D" parent="travelPoints" unique_id=1261102537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.6, 1.3520669)
