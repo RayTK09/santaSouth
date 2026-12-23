@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dk1kfmlsgcstp"]
+
+[ext_resource type="PackedScene" uid="uid://bxj4d277enm6j" path="res://scenes/rooms/playerRoom.tscn" id="1_1qww3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w87cy"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_5p238"]
+sky_material = SubResource("ProceduralSkyMaterial_w87cy")
+
+[sub_resource type="Environment" id="Environment_6ff5y"]
+background_mode = 2
+sky = SubResource("Sky_5p238")
+
+[node name="mainNight" type="Node3D" unique_id=285778309]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1108514165]
+environment = SubResource("Environment_6ff5y")
+
+[node name="Room" parent="." unique_id=993962465 instance=ExtResource("1_1qww3")]
