@@ -100,8 +100,10 @@ spot_range = 15.0
 spot_angle = 15.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=2124003471]
-light_energy = 0.1
-omni_range = 1.2
+light_energy = 0.05
+light_indirect_energy = 0.5
+omni_range = 2.0
+omni_attenuation = 5.038
 
 [node name="mainRoom" parent="." unique_id=527923921 node_paths=PackedStringArray("doorView", "closetView") instance=ExtResource("1_p1j8t")]
 doorView = NodePath("../travelPoints/door")
