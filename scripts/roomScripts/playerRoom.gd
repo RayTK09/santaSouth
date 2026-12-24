@@ -7,21 +7,30 @@ extends Node3D
 @onready var detectLightDoor := $door
 @onready var detectLightCloset := $closet
 @onready var room := $mainRoom
-@onready var cameras := get_parent()
+@onready var pcScreen := $pcScreen
+@onready var camSideView := $pcScreenCamSide
+@onready var camFrontView := $pcScreenCamFront
 
+@export var cameras : outside
 @export var currentLocation := locations.COMPUTER
 
 var playerLookAt : float
+var cameraFov : float
 var flashlightLookAt : float
 var lookBack := false
 var lookingAtWindow := false
 var mouseOnDoor := false
 var mouseOnCloset := false
+var cameraOn := false
 #lookPositions
 var lookAtPc := PI / 2
 var lookBehind := -PI / 3
 var leftWindow := PI
 var rightWindow := PI / 3
+#camera fov's
+var defaultFov : int = 65
+var onPcFov : int = 40
+var closetFov : int = 90
 
 enum locations {
 	COMPUTER,
@@ -33,6 +42,7 @@ enum locations {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	camera.rotation.y = lookAtPc
+	cameraFov = defaultFov
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -60,13 +70,30 @@ func _unhandled_input(_event: InputEvent) -> void:
 			camera.position = travelPoints[2].global_position
 			camera.rotation = travelPoints[2].rotation
 			currentLocation = locations.CLOSET
-			camera.fov = 90
+			camera.fov = closetFov
 			light.rotation.y = 0
+	
+	#cameras
+	if Input.is_action_just_pressed("camera") and !cameraOn:
+		cameraFov = onPcFov
+		cameraOn = true
+		pcScreen.hide()
+		camSideView.show()
+		#pcScreen.material_override.viewport_path = cameras.cameras[1]
+	elif Input.is_action_just_pressed("camera") and cameraOn:
+		cameraFov = defaultFov
+		cameraOn = false
+		pcScreen.show()
+		camSideView.hide()
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if currentLocation == locations.COMPUTER:
+	
+	camera.fov = lerp(camera.fov, cameraFov, 0.05)
+	
+	if currentLocation == locations.COMPUTER and !cameraOn:
 		if !lookingAtWindow:
 			lookAtDoors()
 			
@@ -143,7 +170,7 @@ func doors():
 		camera.position = travelPoints[0].position
 		camera.rotation.y = lookBehind
 		currentLocation = locations.COMPUTER
-		camera.fov = 65
+		camera.fov = defaultFov
 		detectLightDoor.input_ray_pickable = true
 		detectLightCloset.input_ray_pickable = true
 		travelPoints[0].active = true

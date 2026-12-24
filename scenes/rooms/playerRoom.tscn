@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://ghuuumoc78fm" path="res://scenes/roomScenes/main_room.tscn" id="1_p1j8t"]
 [ext_resource type="Script" uid="uid://bohbfvgmwhrk4" path="res://scripts/roomScripts/playerRoom.gd" id="1_xd2h4"]
 [ext_resource type="Script" uid="uid://g28rfe5xv1sm" path="res://scripts/roomScripts/travelPoints.gd" id="3_57hns"]
+[ext_resource type="Material" uid="uid://c8t106iei4ldw" path="res://models/materials/pcScreenOff.tres" id="5_a4qgv"]
+[ext_resource type="Script" uid="uid://da58078i0gkt2" path="res://scripts/roomScripts/outside_areas.gd" id="6_isf7p"]
+[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://models/materials/snow/Snow010A_1K-JPG.tres" id="7_cs1j7"]
+[ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://models/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
@@ -85,18 +89,46 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_xd2h4"]
 size = Vector3(2, 5, 2.442)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_w87cy"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xd2h4"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_w87cy")
-emission = Color(1, 1, 1, 1)
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_57hns"]
+material = ExtResource("5_a4qgv")
 size = Vector2(1.452, 0.885)
 
-[node name="Room" type="Node3D" unique_id=993962465]
+[sub_resource type="ViewportTexture" id="ViewportTexture_68xbj"]
+viewport_path = NodePath("outsideAreas/cameras/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8vwp"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_68xbj")
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6kbo0"]
+material = SubResource("StandardMaterial3D_x8vwp")
+size = Vector2(1.452, 0.885)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8anqi"]
+viewport_path = NodePath("outsideAreas/cameras/SubViewport2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iq2j4"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_8anqi")
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nibys"]
+material = SubResource("StandardMaterial3D_iq2j4")
+size = Vector2(1.452, 0.885)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_omaqs"]
+size = Vector2(76, 49)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4ss7c"]
+size = Vector2(15, 11)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1qww3"]
+size = Vector2(15, 11)
+
+[node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
+cameras = NodePath("outsideAreas")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=300158108]
 transform = Transform3D(-4.371139e-08, 0, -0.99999994, 0, 1, 0, 1, 0, -4.3711385e-08, -2, 1.6, 2.7)
@@ -151,8 +183,63 @@ shape = SubResource("BoxShape3D_xd2h4")
 
 [node name="pcScreen" type="MeshInstance3D" parent="." unique_id=1612116093]
 transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
-material_override = SubResource("StandardMaterial3D_xd2h4")
+visible = false
 mesh = SubResource("PlaneMesh_57hns")
+
+[node name="pcScreenCamSide" type="MeshInstance3D" parent="." unique_id=238004582]
+transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
+visible = false
+mesh = SubResource("PlaneMesh_6kbo0")
+
+[node name="pcScreenCamFront" type="MeshInstance3D" parent="." unique_id=2142593526]
+transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
+visible = false
+mesh = SubResource("PlaneMesh_nibys")
+
+[node name="outsideAreas" type="Node3D" parent="." unique_id=609318496]
+script = ExtResource("6_isf7p")
+
+[node name="ground" type="MeshInstance3D" parent="outsideAreas" unique_id=779660251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -57)
+material_override = ExtResource("7_cs1j7")
+mesh = SubResource("PlaneMesh_omaqs")
+
+[node name="wall" type="MeshInstance3D" parent="outsideAreas" unique_id=126325665]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -52)
+material_override = ExtResource("8_rwl3u")
+mesh = SubResource("PlaneMesh_4ss7c")
+
+[node name="wall2" type="MeshInstance3D" parent="outsideAreas" unique_id=1035216716]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 2.8500004, 0, -43.25)
+material_override = ExtResource("8_rwl3u")
+mesh = SubResource("PlaneMesh_1qww3")
+
+[node name="cameras" type="Node3D" parent="outsideAreas" unique_id=1633048484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -56)
+
+[node name="SubViewport" type="SubViewport" parent="outsideAreas/cameras" unique_id=770684753]
+size = Vector2i(1280, 720)
+
+[node name="window side" type="Camera3D" parent="outsideAreas/cameras/SubViewport" unique_id=375819606]
+transform = Transform3D(0.56439155, -0.61738724, 0.547992, -0.2418448, 0.511037, 0.82483476, -0.7892866, -0.5980588, 0.13911307, 6.1, 5.3, -52.4)
+current = true
+fov = 60.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="outsideAreas/cameras/SubViewport/window side" unique_id=975339689]
+transform = Transform3D(1, -1.1920929e-07, 1.4901161e-08, 2.9802322e-08, 1, 2.2351742e-08, 0, -3.7252903e-08, 1, 0.044624805, -0.09429574, -0.15219688)
+spot_range = 8.879019
+
+[node name="SubViewport2" type="SubViewport" parent="outsideAreas/cameras" unique_id=1095513731]
+size = Vector2i(1280, 720)
+
+[node name="window front" type="Camera3D" parent="outsideAreas/cameras/SubViewport2" unique_id=15350967]
+transform = Transform3D(-0.7494427, 0.44156137, -0.49331453, -0.24184479, 0.51103693, 0.82483476, 0.6163171, 0.73747194, -0.2762036, 3.25, 5.3, -44.149998)
+current = true
+fov = 60.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="outsideAreas/cameras/SubViewport2/window front" unique_id=2059519175]
+transform = Transform3D(1, 2.9802322e-08, 4.4703484e-08, 0, 0.9999999, 7.4505806e-08, 4.4703484e-08, -8.940697e-08, 0.99999994, 0.079157114, -0.16726494, -0.26997256)
+spot_range = 8.879019
 
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]

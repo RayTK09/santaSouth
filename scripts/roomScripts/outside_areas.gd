@@ -1,4 +1,5 @@
 extends Node3D
+class_name outside
 
 @onready var cameras := $cameras.get_children()
 @onready var lightOne : SpotLight3D = $"cameras/SubViewport/window side/SpotLight3D"
@@ -10,7 +11,9 @@ extends Node3D
 @export var cam2Selected := false
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if flashOn:
 		if cam1Selected:
-			lightOne
+			lightOne.light_energy = lightFlash
+		if cam2Selected:
+			lightTwo.light_energy = lightFlash

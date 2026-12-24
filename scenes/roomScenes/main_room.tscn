@@ -260,7 +260,7 @@ omni_range = 1.2
 omni_attenuation = -1.5
 
 [node name="AreaLight3D" type="AreaLight3D" parent="." index="19" unique_id=647719891]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5, 1.5792809, 2.6706324)
-light_energy = 0.5
-area_range = 0.5
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.486792, 1.5792809, 2.6706324)
+light_energy = 4.692
+area_range = 0.1
 area_size = Vector2(1.4372649, 0.8637483)
