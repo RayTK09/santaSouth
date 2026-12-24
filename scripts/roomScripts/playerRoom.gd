@@ -7,6 +7,7 @@ extends Node3D
 @onready var detectLightDoor := $door
 @onready var detectLightCloset := $closet
 @onready var room := $mainRoom
+@onready var cameras := get_parent()
 
 @export var currentLocation := locations.COMPUTER
 
@@ -16,6 +17,7 @@ var lookBack := false
 var lookingAtWindow := false
 var mouseOnDoor := false
 var mouseOnCloset := false
+#lookPositions
 var lookAtPc := PI / 2
 var lookBehind := -PI / 3
 var leftWindow := PI
@@ -123,6 +125,8 @@ func doors():
 	if !room.doorClosed:
 		if Input.is_action_pressed("rmb"):
 			light.show()
+		else:
+			light.hide()
 	else:
 		light.hide()
 	
@@ -133,6 +137,9 @@ func doors():
 			travelPoints[2].active = true
 	
 	if Input.is_action_just_pressed("back"):
+		animationPlayer.play("transition")
+		await animationPlayer.animation_finished
+		animationPlayer.play("lookUp")
 		camera.position = travelPoints[0].position
 		camera.rotation.y = lookBehind
 		currentLocation = locations.COMPUTER

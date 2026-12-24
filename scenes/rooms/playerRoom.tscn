@@ -85,6 +85,16 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_xd2h4"]
 size = Vector3(2, 5, 2.442)
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_w87cy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xd2h4"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_w87cy")
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_57hns"]
+size = Vector2(1.452, 0.885)
+
 [node name="Room" type="Node3D" unique_id=993962465]
 script = ExtResource("1_xd2h4")
 
@@ -138,6 +148,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2, -2.2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="closet" unique_id=542677214]
 shape = SubResource("BoxShape3D_xd2h4")
+
+[node name="pcScreen" type="MeshInstance3D" parent="." unique_id=1612116093]
+transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
+material_override = SubResource("StandardMaterial3D_xd2h4")
+mesh = SubResource("PlaneMesh_57hns")
 
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]
