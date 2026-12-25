@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://3wm38dcisuo7"]
 
 [ext_resource type="Script" uid="uid://da58078i0gkt2" path="res://scripts/roomScripts/outside_areas.gd" id="1_1vnlu"]
-[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://models/materials/snow/Snow010A_1K-JPG.tres" id="1_oxcdx"]
-[ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://models/materials/concrete/Concrete034_1K-JPG.tres" id="2_1vnlu"]
+[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="1_oxcdx"]
+[ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://assets/materials/concrete/Concrete034_1K-JPG.tres" id="2_1vnlu"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_omaqs"]
 size = Vector2(76, 49)

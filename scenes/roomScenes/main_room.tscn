@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ghuuumoc78fm"]
 
-[ext_resource type="PackedScene" uid="uid://dximp2lx07qxl" path="res://models/room/mainRoom.glb" id="1_2sapw"]
-[ext_resource type="Material" path="res://models/materials/darkWood/Wood066_1K-JPG.tres" id="2_1o7w0"]
+[ext_resource type="PackedScene" uid="uid://dximp2lx07qxl" path="res://assets/room/mainRoom.glb" id="1_2sapw"]
+[ext_resource type="Material" path="res://assets/materials/darkWood/Wood066_1K-JPG.tres" id="2_1o7w0"]
 [ext_resource type="Script" uid="uid://c11ueqpfygd1f" path="res://scripts/roomScripts/playerRoomAnimationController.gd" id="2_oh7aw"]
-[ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://models/materials/lightWood/Wood083A_1K-JPG.tres" id="3_14vbd"]
-[ext_resource type="Material" uid="uid://wclwx01e3170" path="res://models/materials/drywall/Wallpaper001A_1K-JPG.tres" id="4_oh7aw"]
+[ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://assets/materials/lightWood/Wood083A_1K-JPG.tres" id="3_14vbd"]
+[ext_resource type="Material" uid="uid://wclwx01e3170" path="res://assets/materials/drywall/Wallpaper001A_1K-JPG.tres" id="4_oh7aw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr6xb"]
 albedo_color = Color(0.43134022, 0.43134025, 0.43134025, 1)

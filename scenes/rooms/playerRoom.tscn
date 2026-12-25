@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://ghuuumoc78fm" path="res://scenes/roomScenes/main_room.tscn" id="1_p1j8t"]
 [ext_resource type="Script" uid="uid://bohbfvgmwhrk4" path="res://scripts/roomScripts/playerRoom.gd" id="1_xd2h4"]
 [ext_resource type="Script" uid="uid://g28rfe5xv1sm" path="res://scripts/roomScripts/travelPoints.gd" id="3_57hns"]
-[ext_resource type="Material" uid="uid://c8t106iei4ldw" path="res://models/materials/pcScreenOff.tres" id="5_a4qgv"]
+[ext_resource type="Material" uid="uid://c8t106iei4ldw" path="res://assets/materials/pcScreenOff.tres" id="5_a4qgv"]
 [ext_resource type="Script" uid="uid://da58078i0gkt2" path="res://scripts/roomScripts/outside_areas.gd" id="6_isf7p"]
-[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://models/materials/snow/Snow010A_1K-JPG.tres" id="7_cs1j7"]
-[ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://models/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
+[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="7_cs1j7"]
+[ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://assets/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
