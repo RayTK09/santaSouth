@@ -80,22 +80,8 @@ func _unhandled_input(_event: InputEvent) -> void:
 			camera.position = travelPoints[2].global_position
 			camera.rotation = travelPoints[2].rotation
 			currentLocation = locations.CLOSET
-			camera.fov = closetFov
+			cameraFov = closetFov
 			light.rotation.y = 0
-	
-	#cameras
-	if Input.is_action_just_pressed("camera") and !cameraOn:
-		cameraFov = onPcFov
-		cameraOn = true
-		pcScreen.hide()
-		camSideView.show()
-		#pcScreen.material_override.viewport_path = cameras.cameras[1]
-	elif Input.is_action_just_pressed("camera") and cameraOn:
-		cameraFov = defaultFov
-		cameraOn = false
-		pcScreen.show()
-		camSideView.hide()
-	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -103,6 +89,10 @@ func _process(_delta: float) -> void:
 	
 	camera.fov = lerp(camera.fov, cameraFov, 0.05)
 	showControls()
+	
+	#cameras
+	if playerLookAt == lookAtPc:
+		cameraSystem()
 	
 	if currentLocation == locations.COMPUTER and !cameraOn:
 		if !lookingAtWindow:
@@ -122,6 +112,27 @@ func _process(_delta: float) -> void:
 	
 	if currentLocation != locations.COMPUTER:
 		doors()
+
+
+func cameraSystem():
+	if Input.is_action_just_pressed("camera") and !cameraOn:
+		cameraFov = onPcFov
+		cameraOn = true
+		pcScreen.hide()
+		camSideView.show()
+	elif Input.is_action_just_pressed("camera") and cameraOn:
+		cameraFov = defaultFov
+		cameraOn = false
+		pcScreen.show()
+		camSideView.hide()
+	
+	if cameraOn:
+		if Input.is_action_just_pressed("left") and !camSideView.visible:
+			camSideView.show()
+			camFrontView.hide()
+		if Input.is_action_just_pressed("right") and !camFrontView.visible:
+			camSideView.hide()
+			camFrontView.show()
 
 
 func lookAtWindows():
@@ -181,7 +192,7 @@ func doors():
 		camera.position = travelPoints[0].position
 		camera.rotation.y = lookBehind
 		currentLocation = locations.COMPUTER
-		camera.fov = defaultFov
+		cameraFov = defaultFov
 		detectLightDoor.input_ray_pickable = true
 		detectLightCloset.input_ray_pickable = true
 		travelPoints[0].active = true
@@ -199,6 +210,12 @@ func showControls():
 		getControls[controls.S].show()
 		getControls[controls.SPACE].show()
 	
+	if cameraOn:
+		getControls[controls.D].hide()
+		getControls[controls.A].hide()
+		getControls[controls.S].hide()
+		getControls[controls.SPACE].hide()
+	
 	if lookingAtWindow:
 		if playerLookAt == leftWindow:
 			getControls[controls.A].hide()
@@ -212,6 +229,7 @@ func showControls():
 			getControls[controls.RMB].show()
 	
 	if playerLookAt == lookBehind:
+		getControls[controls.S].show()
 		getControls[controls.A].hide()
 		getControls[controls.D].hide()
 		getControls[controls.SPACE].hide()
@@ -221,6 +239,15 @@ func showControls():
 	if currentLocation != locations.COMPUTER:
 		getControls[controls.LMB].show()
 		getControls[controls.RMB].show()
+		getControls[controls.S].show()
+	
+	if animationPlayer.is_playing():
+		getControls[controls.LMB].hide()
+		getControls[controls.RMB].hide()
+		getControls[controls.D].hide()
+		getControls[controls.A].hide()
+		getControls[controls.S].hide()
+		getControls[controls.SPACE].hide()
 
 
 func _on_door_mouse_entered() -> void:
@@ -239,3 +266,11 @@ func _on_closet_mouse_entered() -> void:
 
 func _on_closet_mouse_exited() -> void:
 	mouseOnCloset = false
+
+
+func _on_flash_button_mouse_entered() -> void:
+	pass # Replace with function body.
+
+
+func _on_flash_button_mouse_exited() -> void:
+	pass # Replace with function body.

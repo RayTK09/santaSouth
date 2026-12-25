@@ -13,6 +13,7 @@
 [ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="7_cs1j7"]
 [ext_resource type="Texture2D" uid="uid://c32jnoiujlbli" path="res://assets/sprites/mouseRMB.png" id="7_tjruj"]
 [ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://assets/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
+[ext_resource type="Texture2D" uid="uid://bjj742mxsgymi" path="res://assets/sprites/flash.png" id="14_tjruj"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
@@ -111,6 +112,9 @@ emission = Color(1, 1, 1, 1)
 material = SubResource("StandardMaterial3D_x8vwp")
 size = Vector2(1.452, 0.885)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_tjruj"]
+size = Vector3(0.008056641, 0.122558594, 0.27853394)
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_8anqi"]
 viewport_path = NodePath("outsideAreas/cameras/SubViewport2")
 
@@ -131,6 +135,70 @@ size = Vector2(15, 11)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1qww3"]
 size = Vector2(15, 11)
+
+[sub_resource type="Animation" id="Animation_mfrqy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/window side/SpotLight3D:spot_attenuation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport2/window front/SpotLight3D:spot_attenuation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_hpbbx"]
+resource_name = "cam1Flash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/window side/SpotLight3D:spot_attenuation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1),
+"transitions": PackedFloat32Array(1, 1, 187.40318),
+"update": 0,
+"values": [1.0, -10.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_tsjya"]
+resource_name = "cam2Flash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport2/window front/SpotLight3D:spot_attenuation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, -10.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lp5ol"]
+_data = {
+&"RESET": SubResource("Animation_mfrqy"),
+&"cam1Flash": SubResource("Animation_hpbbx"),
+&"cam2Flash": SubResource("Animation_tsjya")
+}
 
 [node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
@@ -193,9 +261,9 @@ expand_mode = 1
 [node name="space" type="TextureRect" parent="Camera3D/Control" unique_id=1596285149]
 layout_mode = 0
 offset_left = 760.0
-offset_top = 620.0
+offset_top = 794.0
 offset_right = 1160.0
-offset_bottom = 725.0
+offset_bottom = 899.0
 texture = ExtResource("4_n3gpb")
 expand_mode = 1
 
@@ -233,7 +301,7 @@ transform = Transform3D(-0.24989897, 0, -0.96827185, 0, 1, 0, 0.96827185, 0, -0.
 script = ExtResource("3_57hns")
 
 [node name="closet" type="Node3D" parent="travelPoints" unique_id=50638692]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.2735705, 1.6, -2.338194)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.2735705, 1.6, -2.3810024)
 script = ExtResource("3_57hns")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=38412632]
@@ -261,11 +329,25 @@ visible = false
 material_override = SubResource("StandardMaterial3D_x8vwp")
 mesh = SubResource("PlaneMesh_6kbo0")
 
+[node name="flashButton1" type="Area3D" parent="pcScreenCamSide" unique_id=1461447988]
+transform = Transform3D(1.9106853e-15, 4.371139e-08, -1, 1, -4.371139e-08, -1.9106855e-15, -4.3711385e-08, -1, -4.371139e-08, -0.10550356, 0.13539553, 0.013524175)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pcScreenCamSide/flashButton1" unique_id=584212728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13220215, -0.30200195, -0.10542297)
+shape = SubResource("BoxShape3D_tjruj")
+
 [node name="pcScreenCamFront" type="MeshInstance3D" parent="." unique_id=2142593526]
 transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
 visible = false
 material_override = SubResource("StandardMaterial3D_iq2j4")
 mesh = SubResource("PlaneMesh_nibys")
+
+[node name="flashButton2" type="Area3D" parent="pcScreenCamFront" unique_id=1697572756]
+transform = Transform3D(1.9106853e-15, 4.371139e-08, -1, 1, -4.371139e-08, -1.9106855e-15, -4.3711385e-08, -1, -4.371139e-08, -0.10550356, 0.13539553, 0.013524175)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pcScreenCamFront/flashButton2" unique_id=2071090108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13220215, -0.30200195, -0.10542297)
+shape = SubResource("BoxShape3D_tjruj")
 
 [node name="outsideAreas" type="Node3D" parent="." unique_id=609318496]
 script = ExtResource("6_isf7p")
@@ -289,6 +371,7 @@ mesh = SubResource("PlaneMesh_1qww3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -56)
 
 [node name="SubViewport" type="SubViewport" parent="outsideAreas/cameras" unique_id=770684753]
+physics_object_picking = true
 size = Vector2i(1280, 720)
 
 [node name="window side" type="Camera3D" parent="outsideAreas/cameras/SubViewport" unique_id=375819606]
@@ -300,7 +383,18 @@ fov = 60.0
 transform = Transform3D(1, -1.1920929e-07, 1.4901161e-08, 2.9802322e-08, 1, 2.2351742e-08, 0, -3.7252903e-08, 1, 0.044624805, -0.09429574, -0.15219688)
 spot_range = 8.879019
 
+[node name="D" type="Sprite2D" parent="outsideAreas/cameras/SubViewport" unique_id=1930444419]
+position = Vector2(1200, 360)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_fx7ae")
+
+[node name="flash" type="Sprite2D" parent="outsideAreas/cameras/SubViewport" unique_id=1944424928]
+position = Vector2(640, 620)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("14_tjruj")
+
 [node name="SubViewport2" type="SubViewport" parent="outsideAreas/cameras" unique_id=1095513731]
+physics_object_picking = true
 size = Vector2i(1280, 720)
 
 [node name="window front" type="Camera3D" parent="outsideAreas/cameras/SubViewport2" unique_id=15350967]
@@ -312,7 +406,26 @@ fov = 60.0
 transform = Transform3D(1, 2.9802322e-08, 4.4703484e-08, 0, 0.9999999, 7.4505806e-08, 4.4703484e-08, -8.940697e-08, 0.99999994, 0.079157114, -0.16726494, -0.26997256)
 spot_range = 8.879019
 
+[node name="A" type="Sprite2D" parent="outsideAreas/cameras/SubViewport2" unique_id=690114239]
+position = Vector2(80, 360)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_rwl3u")
+
+[node name="flash" type="Sprite2D" parent="outsideAreas/cameras/SubViewport2" unique_id=185827852]
+position = Vector2(640, 620)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("14_tjruj")
+
+[node name="camFlash" type="AnimationPlayer" parent="outsideAreas/cameras" unique_id=292428347]
+libraries/ = SubResource("AnimationLibrary_lp5ol")
+
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]
 [connection signal="mouse_entered" from="closet" to="." method="_on_closet_mouse_entered"]
 [connection signal="mouse_exited" from="closet" to="." method="_on_closet_mouse_exited"]
+[connection signal="mouse_entered" from="pcScreenCamSide/flashButton1" to="outsideAreas" method="_on_flash_button_1_mouse_entered"]
+[connection signal="mouse_exited" from="pcScreenCamSide/flashButton1" to="outsideAreas" method="_on_flash_button_1_mouse_exited"]
+[connection signal="visibility_changed" from="pcScreenCamSide/flashButton1" to="outsideAreas" method="_on_flash_button_1_visibility_changed"]
+[connection signal="mouse_entered" from="pcScreenCamFront/flashButton2" to="outsideAreas" method="_on_flash_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="pcScreenCamFront/flashButton2" to="outsideAreas" method="_on_flash_button_2_mouse_exited"]
+[connection signal="visibility_changed" from="pcScreenCamFront/flashButton2" to="outsideAreas" method="_on_flash_button_2_visibility_changed"]
