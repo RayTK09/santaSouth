@@ -183,17 +183,18 @@ shape = SubResource("BoxShape3D_xd2h4")
 
 [node name="pcScreen" type="MeshInstance3D" parent="." unique_id=1612116093]
 transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
-visible = false
 mesh = SubResource("PlaneMesh_57hns")
 
 [node name="pcScreenCamSide" type="MeshInstance3D" parent="." unique_id=238004582]
 transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
 visible = false
+material_override = SubResource("StandardMaterial3D_x8vwp")
 mesh = SubResource("PlaneMesh_6kbo0")
 
 [node name="pcScreenCamFront" type="MeshInstance3D" parent="." unique_id=2142593526]
 transform = Transform3D(0, 1, -4.371139e-08, 4.371139e-08, -4.3711385e-08, -1, -1, 0, -4.371139e-08, -3.5353103, 1.5854023, 2.68288)
 visible = false
+material_override = SubResource("StandardMaterial3D_iq2j4")
 mesh = SubResource("PlaneMesh_nibys")
 
 [node name="outsideAreas" type="Node3D" parent="." unique_id=609318496]
