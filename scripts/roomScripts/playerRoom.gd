@@ -10,6 +10,7 @@ extends Node3D
 @onready var pcScreen := $pcScreen
 @onready var camSideView := $pcScreenCamSide
 @onready var camFrontView := $pcScreenCamFront
+@onready var getControls := $Camera3D/Control.get_children()
 
 @export var cameras : outside
 @export var currentLocation := locations.COMPUTER
@@ -36,6 +37,15 @@ enum locations {
 	COMPUTER,
 	DOOR,
 	CLOSET
+}
+
+enum controls {
+	S,
+	A,
+	D,
+	SPACE,
+	LMB,
+	RMB
 }
 
 
@@ -92,6 +102,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	
 	camera.fov = lerp(camera.fov, cameraFov, 0.05)
+	showControls()
 	
 	if currentLocation == locations.COMPUTER and !cameraOn:
 		if !lookingAtWindow:
@@ -177,6 +188,39 @@ func doors():
 		travelPoints[1].active = false
 		travelPoints[2].active = false
 		light.show()
+
+
+func showControls():
+	if playerLookAt == lookAtPc:
+		getControls[controls.LMB].hide()
+		getControls[controls.RMB].hide()
+		getControls[controls.D].show()
+		getControls[controls.A].show()
+		getControls[controls.S].show()
+		getControls[controls.SPACE].show()
+	
+	if lookingAtWindow:
+		if playerLookAt == leftWindow:
+			getControls[controls.A].hide()
+			getControls[controls.S].hide()
+			getControls[controls.SPACE].hide()
+			getControls[controls.RMB].show()
+		elif playerLookAt == rightWindow:
+			getControls[controls.D].hide()
+			getControls[controls.S].hide()
+			getControls[controls.SPACE].hide()
+			getControls[controls.RMB].show()
+	
+	if playerLookAt == lookBehind:
+		getControls[controls.A].hide()
+		getControls[controls.D].hide()
+		getControls[controls.SPACE].hide()
+		getControls[controls.LMB].hide()
+		getControls[controls.RMB].hide()
+	
+	if currentLocation != locations.COMPUTER:
+		getControls[controls.LMB].show()
+		getControls[controls.RMB].show()
 
 
 func _on_door_mouse_entered() -> void:

@@ -2,10 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://ghuuumoc78fm" path="res://scenes/roomScenes/main_room.tscn" id="1_p1j8t"]
 [ext_resource type="Script" uid="uid://bohbfvgmwhrk4" path="res://scripts/roomScripts/playerRoom.gd" id="1_xd2h4"]
+[ext_resource type="Texture2D" uid="uid://dyd77getfo1aj" path="res://assets/sprites/A.png" id="2_rwl3u"]
 [ext_resource type="Script" uid="uid://g28rfe5xv1sm" path="res://scripts/roomScripts/travelPoints.gd" id="3_57hns"]
+[ext_resource type="Texture2D" uid="uid://bifr1qgtr10av" path="res://assets/sprites/D.png" id="3_fx7ae"]
+[ext_resource type="Texture2D" uid="uid://dupq2jksgsbll" path="res://assets/sprites/S.png" id="4_fx7ae"]
+[ext_resource type="Texture2D" uid="uid://ci7rys466upw" path="res://assets/sprites/space.png" id="4_n3gpb"]
 [ext_resource type="Material" uid="uid://c8t106iei4ldw" path="res://assets/materials/pcScreenOff.tres" id="5_a4qgv"]
 [ext_resource type="Script" uid="uid://da58078i0gkt2" path="res://scripts/roomScripts/outside_areas.gd" id="6_isf7p"]
+[ext_resource type="Texture2D" uid="uid://dkl1p5dqh5pbx" path="res://assets/sprites/mouseLMB.png" id="6_nu7v8"]
 [ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="7_cs1j7"]
+[ext_resource type="Texture2D" uid="uid://c32jnoiujlbli" path="res://assets/sprites/mouseRMB.png" id="7_tjruj"]
 [ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://assets/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
@@ -146,6 +152,70 @@ light_energy = 0.05
 light_indirect_energy = 0.5
 omni_range = 2.0
 omni_attenuation = 5.038
+
+[node name="Control" type="Control" parent="Camera3D" unique_id=1265237849]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="S" type="TextureRect" parent="Camera3D/Control" unique_id=1762200046]
+layout_mode = 0
+offset_left = 908.0
+offset_top = 960.0
+offset_right = 1013.0
+offset_bottom = 1065.0
+texture = ExtResource("4_fx7ae")
+expand_mode = 1
+
+[node name="A" type="TextureRect" parent="Camera3D/Control" unique_id=2068713817]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 540.0
+offset_right = 125.0
+offset_bottom = 645.0
+texture = ExtResource("2_rwl3u")
+expand_mode = 1
+
+[node name="D" type="TextureRect" parent="Camera3D/Control" unique_id=649341021]
+layout_mode = 0
+offset_left = 1795.0
+offset_top = 540.0
+offset_right = 1900.0
+offset_bottom = 645.0
+texture = ExtResource("3_fx7ae")
+expand_mode = 1
+
+[node name="space" type="TextureRect" parent="Camera3D/Control" unique_id=1596285149]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 620.0
+offset_right = 1160.0
+offset_bottom = 725.0
+texture = ExtResource("4_n3gpb")
+expand_mode = 1
+
+[node name="lmb" type="TextureRect" parent="Camera3D/Control" unique_id=275466328]
+layout_mode = 0
+offset_left = 681.0
+offset_top = 856.0
+offset_right = 760.0
+offset_bottom = 991.31836
+texture = ExtResource("6_nu7v8")
+expand_mode = 1
+
+[node name="rmb" type="TextureRect" parent="Camera3D/Control" unique_id=832859989]
+layout_mode = 0
+offset_left = 1160.0
+offset_top = 856.0
+offset_right = 1239.0
+offset_bottom = 991.31836
+texture = ExtResource("7_tjruj")
+expand_mode = 1
 
 [node name="mainRoom" parent="." unique_id=527923921 node_paths=PackedStringArray("doorView", "closetView") instance=ExtResource("1_p1j8t")]
 doorView = NodePath("../travelPoints/door")
