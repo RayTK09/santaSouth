@@ -16,6 +16,7 @@ wait_time = 1.5
 one_shot = true
 
 [node name="meshControl" type="Node3D" parent="." unique_id=135343922]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="meshControl" unique_id=81074106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0997143, 0)

@@ -15,6 +15,7 @@ class_name playerRoom
 
 @export var cameras : outside
 @export var currentLocation := locations.COMPUTER
+@export var flashlightOn := false
 
 var playerLookAt : float
 var cameraFov : float
@@ -88,6 +89,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
+	camera.rotation.y = lerp(camera.rotation.y, playerLookAt, 0.1)
 	camera.fov = lerp(camera.fov, cameraFov, 0.05)
 	showControls()
 	
@@ -107,7 +109,6 @@ func _process(_delta: float) -> void:
 				light.hide()
 			
 		lookAtWindows()
-		camera.rotation.y = lerp(camera.rotation.y, playerLookAt, 0.1)
 		light.rotation.y = lerp(light.rotation.y, flashlightLookAt, 0.06)
 		
 	
@@ -160,8 +161,10 @@ func lookAtWindows():
 		
 		if Input.is_action_pressed("rmb") and lookingAtWindow:
 			light.show()
+			flashlightOn = true
 		else:
 			light.hide()
+			flashlightOn = false
 
 
 func lookAtDoors():

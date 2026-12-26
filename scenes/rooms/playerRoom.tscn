@@ -15,6 +15,7 @@
 [ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://assets/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
 [ext_resource type="Texture2D" uid="uid://bjj742mxsgymi" path="res://assets/sprites/flash.png" id="14_tjruj"]
 [ext_resource type="PackedScene" uid="uid://nxgamfd82jxg" path="res://scenes/enemies/elf.tscn" id="15_mfrqy"]
+[ext_resource type="Script" uid="uid://u3861t0toilk" path="res://scripts/enemyScripts/deer.gd" id="16_hpbbx"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
@@ -200,6 +201,8 @@ _data = {
 &"cam1Flash": SubResource("Animation_hpbbx"),
 &"cam2Flash": SubResource("Animation_tsjya")
 }
+
+[sub_resource type="BoxMesh" id="BoxMesh_tsjya"]
 
 [node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
@@ -426,6 +429,52 @@ libraries/ = SubResource("AnimationLibrary_lp5ol")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4467144, 0, -2.3466814)
 getRoot = NodePath("../..")
 
+[node name="deer" type="Node3D" parent="enemies" unique_id=465399976 node_paths=PackedStringArray("getRoot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.5, -42)
+script = ExtResource("16_hpbbx")
+aiLevel = 10
+getRoot = NodePath("../..")
+
+[node name="Timer" type="Timer" parent="enemies/deer" unique_id=495574043]
+wait_time = 30.0
+autostart = true
+
+[node name="cooldown" type="Timer" parent="enemies/deer" unique_id=1864473979]
+wait_time = 20.0
+one_shot = true
+
+[node name="deathTimer" type="Timer" parent="enemies/deer" unique_id=1380929289]
+wait_time = 15.0
+one_shot = true
+
+[node name="windowTimer" type="Timer" parent="enemies/deer" unique_id=2133056590]
+wait_time = 4.0
+one_shot = true
+
+[node name="walls" type="Node" parent="enemies/deer" unique_id=186196547]
+
+[node name="wallSide" type="MeshInstance3D" parent="enemies/deer/walls" unique_id=459278539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.5, -52.7)
+visible = false
+mesh = SubResource("BoxMesh_tsjya")
+
+[node name="wallFront" type="MeshInstance3D" parent="enemies/deer/walls" unique_id=1624052520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.5, -42)
+visible = false
+mesh = SubResource("BoxMesh_tsjya")
+
+[node name="windows" type="Node" parent="enemies/deer" unique_id=2026262722]
+
+[node name="windowSide" type="MeshInstance3D" parent="enemies/deer/windows" unique_id=822484695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5999999, 1.7, 4.799999)
+visible = false
+mesh = SubResource("BoxMesh_tsjya")
+
+[node name="windowFront" type="MeshInstance3D" parent="enemies/deer/windows" unique_id=971394676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7000003, 1.9000001, -0.69999695)
+visible = false
+mesh = SubResource("BoxMesh_tsjya")
+
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]
 [connection signal="mouse_entered" from="closet" to="." method="_on_closet_mouse_entered"]
@@ -436,3 +485,7 @@ getRoot = NodePath("../..")
 [connection signal="mouse_entered" from="pcScreenCamFront/flashButton2" to="outsideAreas" method="_on_flash_button_2_mouse_entered"]
 [connection signal="mouse_exited" from="pcScreenCamFront/flashButton2" to="outsideAreas" method="_on_flash_button_2_mouse_exited"]
 [connection signal="visibility_changed" from="pcScreenCamFront/flashButton2" to="outsideAreas" method="_on_flash_button_2_visibility_changed"]
+[connection signal="timeout" from="enemies/deer/Timer" to="enemies/deer" method="_on_timer_timeout"]
+[connection signal="timeout" from="enemies/deer/cooldown" to="enemies/deer" method="_on_cooldown_timeout"]
+[connection signal="timeout" from="enemies/deer/deathTimer" to="enemies/deer" method="_on_death_timer_timeout"]
+[connection signal="timeout" from="enemies/deer/windowTimer" to="enemies/deer" method="_on_window_timer_timeout"]
