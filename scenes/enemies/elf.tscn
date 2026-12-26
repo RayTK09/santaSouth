@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://nxgamfd82jxg"]
+
+[ext_resource type="Script" uid="uid://c1pb7s44ncv4c" path="res://scripts/enemyScripts/elf.gd" id="1_kn2t1"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tjruj"]
+
+[node name="Elf" type="Node3D" unique_id=358208165]
+script = ExtResource("1_kn2t1")
+
+[node name="aggroTimer" type="Timer" parent="." unique_id=1631619564]
+wait_time = 3.0
+autostart = true
+
+[node name="aggroDecreaseTimer" type="Timer" parent="." unique_id=1869427387]
+wait_time = 1.5
+one_shot = true
+
+[node name="meshControl" type="Node3D" parent="." unique_id=135343922]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="meshControl" unique_id=81074106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0997143, 0)
+mesh = SubResource("CapsuleMesh_tjruj")
+
+[connection signal="timeout" from="aggroTimer" to="." method="_on_aggro_timer_timeout"]
+[connection signal="timeout" from="aggroDecreaseTimer" to="." method="_on_aggro_decrease_timer_timeout"]

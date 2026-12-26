@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c32jnoiujlbli" path="res://assets/sprites/mouseRMB.png" id="7_tjruj"]
 [ext_resource type="Material" uid="uid://cn5y1env1uesp" path="res://assets/materials/concrete/Concrete034_1K-JPG.tres" id="8_rwl3u"]
 [ext_resource type="Texture2D" uid="uid://bjj742mxsgymi" path="res://assets/sprites/flash.png" id="14_tjruj"]
+[ext_resource type="PackedScene" uid="uid://nxgamfd82jxg" path="res://scenes/enemies/elf.tscn" id="15_mfrqy"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
@@ -418,6 +419,12 @@ texture = ExtResource("14_tjruj")
 
 [node name="camFlash" type="AnimationPlayer" parent="outsideAreas/cameras" unique_id=292428347]
 libraries/ = SubResource("AnimationLibrary_lp5ol")
+
+[node name="enemies" type="Node3D" parent="." unique_id=373221905]
+
+[node name="Elf" parent="enemies" unique_id=358208165 node_paths=PackedStringArray("getRoot") instance=ExtResource("15_mfrqy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4467144, 0, -2.3466814)
+getRoot = NodePath("../..")
 
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]

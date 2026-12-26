@@ -14,6 +14,12 @@ sky_material = SubResource("ProceduralSkyMaterial_w87cy")
 [sub_resource type="Environment" id="Environment_6ff5y"]
 background_mode = 2
 sky = SubResource("Sky_5p238")
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+
+[sub_resource type="FogMaterial" id="FogMaterial_1qww3"]
+density = 0.1
+albedo = Color(0.7121295, 0.71212935, 0.7121295, 1)
 
 [node name="mainNight" type="Node3D" unique_id=285778309]
 
@@ -21,3 +27,8 @@ sky = SubResource("Sky_5p238")
 environment = SubResource("Environment_6ff5y")
 
 [node name="Room" parent="." unique_id=993962465 instance=ExtResource("1_1qww3")]
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=651118585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.701915, 1.0825806, -0.09409523)
+size = Vector3(14.595215, 4.165161, 8.575012)
+material = SubResource("FogMaterial_1qww3")

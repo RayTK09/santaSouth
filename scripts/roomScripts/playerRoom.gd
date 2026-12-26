@@ -1,4 +1,5 @@
 extends Node3D
+class_name playerRoom
 
 @onready var travelPoints := $travelPoints.get_children()
 @onready var camera := $Camera3D
@@ -266,11 +267,3 @@ func _on_closet_mouse_entered() -> void:
 
 func _on_closet_mouse_exited() -> void:
 	mouseOnCloset = false
-
-
-func _on_flash_button_mouse_entered() -> void:
-	pass # Replace with function body.
-
-
-func _on_flash_button_mouse_exited() -> void:
-	pass # Replace with function body.
