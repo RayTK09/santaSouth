@@ -190,6 +190,14 @@ _data = {
 
 [sub_resource type="BoxMesh" id="BoxMesh_lp5ol"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vm1hf"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_u82jb"]
+material = SubResource("StandardMaterial3D_vm1hf")
+size = Vector2(0.5, 0.5)
+
 [node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
 cameras = NodePath("outsideAreas")
@@ -472,28 +480,34 @@ mesh = SubResource("BoxMesh_tsjya")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
 script = ExtResource("17_tsjya")
 getRoot = NodePath("../..")
+aiLevel = 10
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="enemies/santa" unique_id=1247989199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0.5)
 visible = false
 mesh = SubResource("BoxMesh_lp5ol")
 
-[node name="positions" type="Node" parent="enemies/santa" unique_id=259603012]
+[node name="state" type="MeshInstance3D" parent="enemies/santa/MeshInstance3D" unique_id=1103877497]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.5199356, 0.09999998, 0)
+mesh = SubResource("PlaneMesh_u82jb")
+
+[node name="positions" type="Node3D" parent="enemies/santa" unique_id=116252534]
+
+[node name="idle" type="Node3D" parent="enemies/santa/positions" unique_id=241833747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 7.5)
 
 [node name="hide" type="Node3D" parent="enemies/santa/positions" unique_id=58768580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, 3.5)
-visible = false
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2, 0.5, 0.5)
 
 [node name="flash" type="Node3D" parent="enemies/santa/positions" unique_id=1723062161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 2.5)
-visible = false
+transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -1.5, 1.1, -0.68038476)
 
 [node name="door" type="Node3D" parent="enemies/santa/positions" unique_id=1159802566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.5, 1.7)
-visible = false
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -4.1180925, 1.1, -0.6973939)
 
 [node name="moveTimer" type="Timer" parent="enemies/santa" unique_id=84755577]
 wait_time = 10.0
+one_shot = true
 autostart = true
 
 [node name="deathTimer" type="Timer" parent="enemies/santa" unique_id=2042282255]
@@ -501,10 +515,11 @@ wait_time = 15.0
 one_shot = true
 
 [node name="doorTimer" type="Timer" parent="enemies/santa" unique_id=836367774]
+wait_time = 1.5
 one_shot = true
 
 [node name="flashTimer" type="Timer" parent="enemies/santa" unique_id=1259559322]
-wait_time = 4.0
+wait_time = 2.0
 one_shot = true
 
 [node name="hideTimer" type="Timer" parent="enemies/santa" unique_id=2119033986]

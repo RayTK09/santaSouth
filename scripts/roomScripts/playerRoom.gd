@@ -215,8 +215,10 @@ func doors():
 	if !room.doorClosed:
 		if Input.is_action_pressed("rmb"):
 			light.show()
+			flashlightOn = true
 		else:
 			light.hide()
+			flashlightOn = false
 	else:
 		light.hide()
 	

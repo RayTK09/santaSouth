@@ -6,6 +6,8 @@ extends Node3D
 @onready var flashTimer := $flashTimer
 @onready var doorTimer := $doorTimer
 @onready var hideTimer := $hideTimer
+@onready var lightIndicator := $MeshInstance3D/state
+@onready var mesh := $MeshInstance3D
 
 @export var getRoot : playerRoom
 @export var aiLevel : int = 1
@@ -21,7 +23,8 @@ enum states {
 
 
 func _ready() -> void:
-	moveTimer.wait_time = moveTimer.wait_time / aiLevel
+	if aiLevel == 1:
+		moveTimer.wait_time = 10.0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -31,30 +34,37 @@ func _process(_delta: float) -> void:
 			flashTimer.start()
 		else:
 			flashTimer.paused = false
+	else:
+		flashTimer.paused = true
 	
-	if getRoot.currentLocation == getRoot.locations.DOOR and getRoot.room.doorClosed:
-		deathTimer.stop()
-		if doorTimer.is_stopped():
-			doorTimer.start()
+	if currentState == states.DOOR:
+		if getRoot.currentLocation == getRoot.locations.DOOR and getRoot.room.doorClosed:
+			if doorTimer.is_stopped():
+				doorTimer.start()
 	
 	if getRoot.hiding:
 		if hideTimer.is_stopped():
 			hideTimer.start()
+	
+	print(moveTimer.time_left)
 
 
 func _on_move_timer_timeout() -> void:
 	var randomNum := randi_range(1, 10)
 	if randomNum <= aiLevel:
+		mesh.show()
 		currentState = randi_range(states.HIDE, states.DOOR)
-		moveTimer.stop()
 		deathTimer.start()
 		match currentState:
 			states.HIDE:
-				getPositions[currentState].show()
+				mesh.position = getPositions[states.HIDE].position
+				lightIndicator.mesh.material.emission = Color(1.0, 0.235, 0.0, 1.0)
 			states.FLASH:
-				getPositions[currentState].show()
+				mesh.position = getPositions[states.FLASH].position
+				lightIndicator.mesh.material.emission = Color(1.0, 1.0, 1.0, 1.0)
 			states.DOOR:
-				getPositions[currentState].show()
+				mesh.position = getPositions[states.DOOR].position
+				lightIndicator.mesh.material.emission = Color(1.0, 0.0, 0.0, 1.0)
 
 
 func _on_death_timer_timeout() -> void:
@@ -62,15 +72,21 @@ func _on_death_timer_timeout() -> void:
 
 
 func _on_door_timer_timeout() -> void:
-	getPositions[currentState].hide()
+	deathTimer.stop()
+	mesh.hide()
 	currentState = states.IDLE
+	moveTimer.start()
 
 
 func _on_flash_timer_timeout() -> void:
-	getPositions[currentState].hide()
+	deathTimer.stop()
+	mesh.hide()
 	currentState = states.IDLE
+	moveTimer.start()
 
 
 func _on_hide_timer_timeout() -> void:
-	getPositions[currentState].hide()
+	deathTimer.stop()
+	mesh.hide()
 	currentState = states.IDLE
+	moveTimer.start()
