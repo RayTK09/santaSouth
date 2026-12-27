@@ -17,6 +17,14 @@
 [ext_resource type="PackedScene" uid="uid://nxgamfd82jxg" path="res://scenes/enemies/elf.tscn" id="15_mfrqy"]
 [ext_resource type="Script" uid="uid://u3861t0toilk" path="res://scripts/enemyScripts/deer.gd" id="16_hpbbx"]
 [ext_resource type="Script" uid="uid://bfp1vjpdv7mq6" path="res://scripts/enemyScripts/santa.gd" id="17_tsjya"]
+[ext_resource type="AudioStream" uid="uid://gy2at8wp8qk2" path="res://assets/sounds/leftWindow.mp3" id="18_8h6qo"]
+[ext_resource type="AudioStream" uid="uid://doyad6e5ljs2f" path="res://assets/sounds/frontWindow.mp3" id="19_phemg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tsjya"]
+font_size = 160
+
+[sub_resource type="LabelSettings" id="LabelSettings_lp5ol"]
+font_size = 66
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
@@ -283,6 +291,81 @@ offset_bottom = 991.31836
 texture = ExtResource("7_tjruj")
 expand_mode = 1
 
+[node name="nightFinished" type="ColorRect" parent="Camera3D/Control" unique_id=1400480412]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Camera3D/Control/nightFinished" unique_id=1331337913]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = 274.0
+offset_right = 159.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "6:00"
+label_settings = SubResource("LabelSettings_tsjya")
+
+[node name="thanksForPlaying" type="Label" parent="Camera3D/Control/nightFinished" unique_id=427609699]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = 465.0
+offset_right = 159.0
+offset_bottom = 465.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "thanks for playing this unfinished game
+Theres another update next week
+so stay tuned :)"
+label_settings = SubResource("LabelSettings_lp5ol")
+horizontal_alignment = 1
+
+[node name="death" type="ColorRect" parent="Camera3D/Control" unique_id=1535540814]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Camera3D/Control/death" unique_id=1051063764]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = 274.0
+offset_right = 159.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You died."
+label_settings = SubResource("LabelSettings_tsjya")
+
+[node name="toMenuTimer" type="Timer" parent="Camera3D/Control" unique_id=1533140321]
+wait_time = 8.0
+one_shot = true
+ignore_time_scale = true
+
 [node name="Timer" type="Timer" parent="Camera3D" unique_id=1242938059]
 wait_time = 0.3
 one_shot = true
@@ -434,10 +517,11 @@ getRoot = NodePath("../..")
 [node name="deer" type="Node3D" parent="enemies" unique_id=465399976 node_paths=PackedStringArray("getRoot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.5, -42)
 script = ExtResource("16_hpbbx")
+aiLevel = 5
 getRoot = NodePath("../..")
 
 [node name="Timer" type="Timer" parent="enemies/deer" unique_id=495574043]
-wait_time = 30.0
+wait_time = 15.0
 autostart = true
 
 [node name="cooldown" type="Timer" parent="enemies/deer" unique_id=1864473979]
@@ -476,11 +560,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7000003, 1.9000001, -0.699
 visible = false
 mesh = SubResource("BoxMesh_tsjya")
 
+[node name="audioPlayers" type="Node" parent="enemies/deer" unique_id=645337462]
+
+[node name="windowLeft" type="AudioStreamPlayer3D" parent="enemies/deer/audioPlayers" unique_id=282716206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8000002, 1.9000001, 4)
+stream = ExtResource("18_8h6qo")
+
+[node name="windowFront" type="AudioStreamPlayer3D" parent="enemies/deer/audioPlayers" unique_id=412351915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.9000001, -0.5)
+stream = ExtResource("19_phemg")
+
 [node name="santa" type="Node3D" parent="enemies" unique_id=1884191442 node_paths=PackedStringArray("getRoot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
 script = ExtResource("17_tsjya")
 getRoot = NodePath("../..")
-aiLevel = 10
+aiLevel = 7
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="enemies/santa" unique_id=1247989199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0.5)
@@ -490,6 +584,11 @@ mesh = SubResource("BoxMesh_lp5ol")
 [node name="state" type="MeshInstance3D" parent="enemies/santa/MeshInstance3D" unique_id=1103877497]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.5199356, 0.09999998, 0)
 mesh = SubResource("PlaneMesh_u82jb")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="enemies/santa/MeshInstance3D" unique_id=1822389909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.5, -0.5)
+volume_db = 10.0
+unit_size = 20.0
 
 [node name="positions" type="Node3D" parent="enemies/santa" unique_id=116252534]
 
@@ -526,6 +625,7 @@ one_shot = true
 wait_time = 5.0
 one_shot = true
 
+[connection signal="timeout" from="Camera3D/Control/toMenuTimer" to="." method="_on_to_menu_timer_timeout"]
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]
 [connection signal="mouse_entered" from="closet" to="." method="_on_closet_mouse_entered"]

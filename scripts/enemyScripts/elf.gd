@@ -11,7 +11,7 @@ var aggression : int = 1
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if getRoot.room.doorClosed and getRoot.currentLocation == getRoot.locations.CLOSET:
 		if aggroDecrease.is_stopped():
 			aggroDecrease.start()
@@ -23,6 +23,9 @@ func _process(delta: float) -> void:
 	if aggression < 1: aggression = 1
 	
 	mesh.scale.y = float(aggression) / 100
+	
+	if aggression >= 100:
+		getRoot.dead = true
 
 
 func _on_aggro_timer_timeout() -> void:

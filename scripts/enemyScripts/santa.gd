@@ -8,6 +8,13 @@ extends Node3D
 @onready var hideTimer := $hideTimer
 @onready var lightIndicator := $MeshInstance3D/state
 @onready var mesh := $MeshInstance3D
+#sounds
+@onready var audioPlayer := $MeshInstance3D/AudioStreamPlayer3D
+@onready var atDoorSFX := load("res://assets/sounds/doorKnock.mp3")
+@onready var openDoorSFX := load("res://assets/sounds/doorOpen.mp3")
+@onready var closeDoorSFX := load("res://assets/sounds/doorClose.mp3")
+@onready var walkSFX := load("res://assets/sounds/walk.wav")
+
 
 @export var getRoot : playerRoom
 @export var aiLevel : int = 1
@@ -42,15 +49,16 @@ func _process(_delta: float) -> void:
 			if doorTimer.is_stopped():
 				doorTimer.start()
 	
-	if getRoot.hiding:
+	if getRoot.hiding and currentState == states.HIDE:
 		deathTimer.stop()
 		if hideTimer.is_stopped():
 			hideTimer.start()
+			audioPlayer.stream = openDoorSFX
+			audioPlayer.play()
 	
 	if !hideTimer.is_stopped() and !getRoot.hiding:
 		pass
 	
-	print(moveTimer.time_left)
 
 
 func _on_move_timer_timeout() -> void:
@@ -59,6 +67,8 @@ func _on_move_timer_timeout() -> void:
 		mesh.show()
 		currentState = randi_range(states.HIDE, states.DOOR)
 		deathTimer.start()
+		audioPlayer.stream = walkSFX
+		audioPlayer.play()
 		match currentState:
 			states.HIDE:
 				mesh.position = getPositions[states.HIDE].position
@@ -72,7 +82,7 @@ func _on_move_timer_timeout() -> void:
 
 
 func _on_death_timer_timeout() -> void:
-	print("ded")
+	getRoot.dead = true
 
 
 func _on_door_timer_timeout() -> void:
@@ -80,6 +90,8 @@ func _on_door_timer_timeout() -> void:
 	mesh.hide()
 	currentState = states.IDLE
 	moveTimer.start()
+	audioPlayer.stream = atDoorSFX
+	audioPlayer.play()
 
 
 func _on_flash_timer_timeout() -> void:
@@ -94,3 +106,5 @@ func _on_hide_timer_timeout() -> void:
 	mesh.hide()
 	currentState = states.IDLE
 	moveTimer.start()
+	audioPlayer.stream = closeDoorSFX
+	audioPlayer.play()

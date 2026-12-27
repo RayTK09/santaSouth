@@ -42,3 +42,8 @@ func _on_timer_timeout() -> void:
 			time.text = "12:" + str(minutes)
 		else:
 			time.text = "12:0" + str(minutes)
+	else:
+		if minutes >= 10:
+			time.text = str(hours) + ":" + str(minutes)
+		else:
+			time.text = str(hours) + ":0" + str(minutes)

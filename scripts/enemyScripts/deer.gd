@@ -6,6 +6,7 @@ extends Node3D
 @onready var cooldownTimer := $cooldown
 @onready var deathTimer := $deathTimer
 @onready var windowTimer := $windowTimer
+@onready var audioPlayers := $audioPlayers.get_children()
 
 @export var aiLevel : int = 1
 @export var flashed := false
@@ -67,12 +68,14 @@ func _on_timer_timeout() -> void:
 		chooseSide = randi_range(0, 1)
 		getWallPositions[chooseSide].show()
 		currentPosition = 1
-	else:
+	elif currentPosition == 1:
 		getWallPositions[chooseSide].hide()
 		getWindowPositions[chooseSide].show()
 		moveTimer.stop()
 		deathTimer.start()
 		currentPosition = 2
+		audioPlayers[chooseSide].play()
+		
 
 
 func _on_cooldown_timeout() -> void:
@@ -80,7 +83,7 @@ func _on_cooldown_timeout() -> void:
 
 
 func _on_death_timer_timeout() -> void:
-	print("ded")
+	getRoot.dead = true
 
 
 func _on_window_timer_timeout() -> void:

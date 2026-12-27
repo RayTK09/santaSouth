@@ -13,11 +13,16 @@ class_name playerRoom
 @onready var camFrontView := $pcScreenCamFront
 @onready var getControls := $Camera3D/Control.get_children()
 @onready var getRotateXTimer := $Camera3D/Timer
+@onready var endScreen := $Camera3D/Control/nightFinished
+@onready var deathScreen := $Camera3D/Control/death
+@onready var toMenuTimer := $Camera3D/Control/toMenuTimer
 
 @export var cameras : outside
 @export var currentLocation := locations.COMPUTER
 @export var flashlightOn := false
 @export var hiding := false
+@export var gameEnd := false
+@export var dead := false
 
 var playerLookAt : float
 var playerLookX : float
@@ -138,6 +143,24 @@ func _process(_delta: float) -> void:
 	
 	if currentLocation == locations.DOOR or currentLocation == locations.CLOSET:
 		doors()
+	
+	if room.hours == 6:
+		gameEnd = true
+		if toMenuTimer.is_stopped():
+			toMenuTimer.start()
+		endScreen.show()
+	
+	if dead:
+		toMenuTimer.wait_time = 2
+		if toMenuTimer.is_stopped():
+			toMenuTimer.start()
+		deathScreen.show()
+	
+	if gameEnd or dead:
+		Engine.time_scale = 0
+	
+	
+	
 
 
 func rotateCameraX(lookingUp : bool):
@@ -159,11 +182,13 @@ func cameraSystem():
 		cameraOn = true
 		pcScreen.hide()
 		camSideView.show()
+		camFrontView.hide()
 	elif Input.is_action_just_pressed("camera") and cameraOn:
 		cameraFov = defaultFov
 		cameraOn = false
 		pcScreen.show()
 		camSideView.hide()
+		camFrontView.hide()
 	
 	if cameraOn:
 		if Input.is_action_just_pressed("left") and !camSideView.visible:
@@ -319,3 +344,7 @@ func _on_closet_mouse_exited() -> void:
 
 func _on_look_x_finished() -> void:
 	print("emitted")
+
+
+func _on_to_menu_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
