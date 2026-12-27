@@ -2,6 +2,9 @@ Santa clauses brother, Santa south is coming to town! But don't be fooled, for h
 ### Christmas time means Christmas themed horror games. Don't you argree?
 although this will probably be worked on past that point...
 
+# link to the game
+https://github.com/RayTK09/santaSouth/releases/tag/alpha
+
 # how to play
 
 left click to interact and close doors, right click to use the flashlight.<br>
