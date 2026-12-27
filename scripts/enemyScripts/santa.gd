@@ -43,8 +43,12 @@ func _process(_delta: float) -> void:
 				doorTimer.start()
 	
 	if getRoot.hiding:
+		deathTimer.stop()
 		if hideTimer.is_stopped():
 			hideTimer.start()
+	
+	if !hideTimer.is_stopped() and !getRoot.hiding:
+		pass
 	
 	print(moveTimer.time_left)
 
