@@ -7,7 +7,7 @@ extends Node3D
 
 @export var getRoot : playerRoom
 
-var aggression : int = 0
+var aggression : int = 1
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		aggroDecrease.stop()
 		agressionTimer.paused = false
 	
-	if aggression < 0: aggression = 0
+	if aggression < 1: aggression = 1
 	
 	mesh.scale.y = aggression / 100
 

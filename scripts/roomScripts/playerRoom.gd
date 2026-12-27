@@ -12,12 +12,15 @@ class_name playerRoom
 @onready var camSideView := $pcScreenCamSide
 @onready var camFrontView := $pcScreenCamFront
 @onready var getControls := $Camera3D/Control.get_children()
+@onready var getRotateXTimer := $Camera3D/Timer
 
 @export var cameras : outside
 @export var currentLocation := locations.COMPUTER
 @export var flashlightOn := false
+@export var hiding := false
 
 var playerLookAt : float
+var playerLookX : float
 var cameraFov : float
 var flashlightLookAt : float
 var lookBack := false
@@ -30,6 +33,7 @@ var lookAtPc := PI / 2
 var lookBehind := -PI / 3
 var leftWindow := PI
 var rightWindow := PI / 3
+var lookAtDoor := -PI / 2
 #camera fov's
 var defaultFov : int = 65
 var onPcFov : int = 40
@@ -38,7 +42,8 @@ var closetFov : int = 90
 enum locations {
 	COMPUTER,
 	DOOR,
-	CLOSET
+	CLOSET,
+	TABLE
 }
 
 enum controls {
@@ -58,29 +63,33 @@ func _ready() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("lmb"):
+	if Input.is_action_just_pressed("lmb") and !hiding:
 		if mouseOnDoor:
 			light.hide()
 			detectLightDoor.input_ray_pickable = false
 			travelPoints[0].active = false
+			
 			animationPlayer.play("transition")
 			await animationPlayer.animation_finished
-			animationPlayer.play_backwards("lookUp")
-			await animationPlayer.animation_finished
-			camera.position = travelPoints[1].global_position
-			camera.rotation = travelPoints[1].rotation
+			rotateCameraX(true)
+			await getRotateXTimer.timeout
+			
+			camera.position = travelPoints[locations.DOOR].global_position
+			playerLookAt = travelPoints[locations.DOOR].global_rotation.y
 			currentLocation = locations.DOOR
 			light.rotation.y = 0
 		if mouseOnCloset:
 			light.hide()
 			detectLightCloset.input_ray_pickable = false
 			travelPoints[0].active = false
+			
 			animationPlayer.play("transition")
 			await animationPlayer.animation_finished
-			animationPlayer.play_backwards("lookUp")
-			await animationPlayer.animation_finished
-			camera.position = travelPoints[2].global_position
-			camera.rotation = travelPoints[2].rotation
+			rotateCameraX(true)
+			await getRotateXTimer.timeout
+			
+			camera.position = travelPoints[locations.CLOSET].global_position
+			playerLookAt = lookAtDoor
 			currentLocation = locations.CLOSET
 			cameraFov = closetFov
 			light.rotation.y = 0
@@ -88,14 +97,33 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	
+	camera.rotation.x = lerp(camera.rotation.x, playerLookX, 0.05)
 	camera.rotation.y = lerp(camera.rotation.y, playerLookAt, 0.1)
 	camera.fov = lerp(camera.fov, cameraFov, 0.05)
 	showControls()
 	
+	
 	#cameras
-	if playerLookAt == lookAtPc:
+	if playerLookAt == lookAtPc or hiding:
 		cameraSystem()
+		if Input.is_action_just_pressed("hide"):
+			if !hiding:
+				rotateCameraX(false)
+				await getRotateXTimer.timeout
+				camera.position = travelPoints[locations.TABLE].position
+				currentLocation = locations.TABLE
+				playerLookAt = lookAtDoor
+				hiding = true
+				rotateCameraX(true)
+			elif hiding:
+				rotateCameraX(false)
+				await getRotateXTimer.timeout
+				currentLocation = locations.COMPUTER
+				camera.position = travelPoints[locations.COMPUTER].position
+				playerLookAt = lookAtPc
+				hiding = false
+				rotateCameraX(true)
+			
 	
 	if currentLocation == locations.COMPUTER and !cameraOn:
 		if !lookingAtWindow:
@@ -112,8 +140,21 @@ func _process(_delta: float) -> void:
 		light.rotation.y = lerp(light.rotation.y, flashlightLookAt, 0.06)
 		
 	
-	if currentLocation != locations.COMPUTER:
+	if currentLocation == locations.DOOR or currentLocation == locations.CLOSET:
 		doors()
+
+
+func rotateCameraX(lookingUp : bool):
+	if lookingUp:
+		camera.rotation.x = -PI / 2
+		playerLookX = 0
+		getRotateXTimer.start()
+		
+	else:
+		camera.rotation.x = 0
+		playerLookX = -PI / 2
+		await get_tree().physics_frame
+		getRotateXTimer.start()
 
 
 func cameraSystem():
@@ -185,14 +226,14 @@ func doors():
 	
 	match currentLocation:
 		locations.DOOR:
-			travelPoints[1].active = true
+			travelPoints[locations.DOOR].active = true
 		locations.CLOSET:
-			travelPoints[2].active = true
+			travelPoints[locations.DOOR].active = true
 	
 	if Input.is_action_just_pressed("back"):
 		animationPlayer.play("transition")
 		await animationPlayer.animation_finished
-		animationPlayer.play("lookUp")
+		rotateCameraX(true)
 		camera.position = travelPoints[0].position
 		camera.rotation.y = lookBehind
 		currentLocation = locations.COMPUTER
@@ -232,7 +273,7 @@ func showControls():
 			getControls[controls.SPACE].hide()
 			getControls[controls.RMB].show()
 	
-	if playerLookAt == lookBehind:
+	if playerLookAt == lookBehind and !hiding:
 		getControls[controls.S].show()
 		getControls[controls.A].hide()
 		getControls[controls.D].hide()
@@ -240,7 +281,7 @@ func showControls():
 		getControls[controls.LMB].hide()
 		getControls[controls.RMB].hide()
 	
-	if currentLocation != locations.COMPUTER:
+	if currentLocation != locations.COMPUTER and !hiding:
 		getControls[controls.LMB].show()
 		getControls[controls.RMB].show()
 		getControls[controls.S].show()
@@ -248,6 +289,12 @@ func showControls():
 	if animationPlayer.is_playing():
 		getControls[controls.LMB].hide()
 		getControls[controls.RMB].hide()
+		getControls[controls.D].hide()
+		getControls[controls.A].hide()
+		getControls[controls.S].hide()
+		getControls[controls.SPACE].hide()
+	
+	if hiding:
 		getControls[controls.D].hide()
 		getControls[controls.A].hide()
 		getControls[controls.S].hide()
@@ -270,3 +317,7 @@ func _on_closet_mouse_entered() -> void:
 
 func _on_closet_mouse_exited() -> void:
 	mouseOnCloset = false
+
+
+func _on_look_x_finished() -> void:
+	print("emitted")

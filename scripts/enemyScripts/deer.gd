@@ -26,7 +26,6 @@ func _process(_delta: float) -> void:
 		camFlash()
 	
 	flashlightScareAway()
-	print(windowTimer.time_left)
 
 
 func camFlash():

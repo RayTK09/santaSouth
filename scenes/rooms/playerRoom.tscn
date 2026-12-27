@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bjj742mxsgymi" path="res://assets/sprites/flash.png" id="14_tjruj"]
 [ext_resource type="PackedScene" uid="uid://nxgamfd82jxg" path="res://scenes/enemies/elf.tscn" id="15_mfrqy"]
 [ext_resource type="Script" uid="uid://u3861t0toilk" path="res://scripts/enemyScripts/deer.gd" id="16_hpbbx"]
+[ext_resource type="Script" uid="uid://bfp1vjpdv7mq6" path="res://scripts/enemyScripts/santa.gd" id="17_tsjya"]
 
 [sub_resource type="Animation" id="Animation_xd2h4"]
 length = 0.001
@@ -42,22 +43,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(-2, 1.6, 2.7)]
-}
-
-[sub_resource type="Animation" id="Animation_c4w2b"]
-resource_name = "lookUp"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Camera3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-1.5707964, -1.5707964, 0), Vector3(0, -1.5707964, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_57hns"]
@@ -91,7 +76,6 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c4w2b"]
 _data = {
 &"RESET": SubResource("Animation_xd2h4"),
-&"lookUp": SubResource("Animation_c4w2b"),
 &"transition": SubResource("Animation_57hns")
 }
 
@@ -204,6 +188,8 @@ _data = {
 
 [sub_resource type="BoxMesh" id="BoxMesh_tsjya"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_lp5ol"]
+
 [node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
 cameras = NodePath("outsideAreas")
@@ -220,9 +206,9 @@ spot_range = 15.0
 spot_angle = 15.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=2124003471]
-light_energy = 0.05
-light_indirect_energy = 0.5
-omni_range = 2.0
+light_energy = 0.03
+light_indirect_energy = 0.0
+omni_range = 1.5
 omni_attenuation = 5.038
 
 [node name="Control" type="Control" parent="Camera3D" unique_id=1265237849]
@@ -289,6 +275,10 @@ offset_bottom = 991.31836
 texture = ExtResource("7_tjruj")
 expand_mode = 1
 
+[node name="Timer" type="Timer" parent="Camera3D" unique_id=1242938059]
+wait_time = 0.4
+one_shot = true
+
 [node name="mainRoom" parent="." unique_id=527923921 node_paths=PackedStringArray("doorView", "closetView") instance=ExtResource("1_p1j8t")]
 doorView = NodePath("../travelPoints/door")
 closetView = NodePath("../travelPoints/closet")
@@ -296,7 +286,7 @@ closetView = NodePath("../travelPoints/closet")
 [node name="travelPoints" type="Node" parent="." unique_id=623300136]
 
 [node name="computer" type="Node3D" parent="travelPoints" unique_id=663313546]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.6, 2.7)
 script = ExtResource("3_57hns")
 active = true
 
@@ -306,6 +296,10 @@ script = ExtResource("3_57hns")
 
 [node name="closet" type="Node3D" parent="travelPoints" unique_id=50638692]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.2735705, 1.6, -2.3810024)
+script = ExtResource("3_57hns")
+
+[node name="underTable" type="Node3D" parent="travelPoints" unique_id=829241742]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, -3.3032238, 0.70000005, 2.6705732)
 script = ExtResource("3_57hns")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=38412632]
@@ -432,7 +426,6 @@ getRoot = NodePath("../..")
 [node name="deer" type="Node3D" parent="enemies" unique_id=465399976 node_paths=PackedStringArray("getRoot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -1.5, -42)
 script = ExtResource("16_hpbbx")
-aiLevel = 10
 getRoot = NodePath("../..")
 
 [node name="Timer" type="Timer" parent="enemies/deer" unique_id=495574043]
@@ -475,6 +468,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7000003, 1.9000001, -0.699
 visible = false
 mesh = SubResource("BoxMesh_tsjya")
 
+[node name="santa" type="Node3D" parent="enemies" unique_id=1884191442 node_paths=PackedStringArray("getRoot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
+script = ExtResource("17_tsjya")
+getRoot = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="enemies/santa" unique_id=1247989199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0.5)
+visible = false
+mesh = SubResource("BoxMesh_lp5ol")
+
+[node name="positions" type="Node" parent="enemies/santa" unique_id=259603012]
+
+[node name="hide" type="Node3D" parent="enemies/santa/positions" unique_id=58768580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, 3.5)
+visible = false
+
+[node name="flash" type="Node3D" parent="enemies/santa/positions" unique_id=1723062161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 2.5)
+visible = false
+
+[node name="door" type="Node3D" parent="enemies/santa/positions" unique_id=1159802566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.5, 1.7)
+visible = false
+
+[node name="moveTimer" type="Timer" parent="enemies/santa" unique_id=84755577]
+wait_time = 10.0
+autostart = true
+
+[node name="deathTimer" type="Timer" parent="enemies/santa" unique_id=2042282255]
+wait_time = 15.0
+one_shot = true
+
+[node name="doorTimer" type="Timer" parent="enemies/santa" unique_id=836367774]
+one_shot = true
+
+[node name="flashTimer" type="Timer" parent="enemies/santa" unique_id=1259559322]
+wait_time = 4.0
+one_shot = true
+
+[node name="hideTimer" type="Timer" parent="enemies/santa" unique_id=2119033986]
+wait_time = 5.0
+one_shot = true
+
 [connection signal="mouse_entered" from="door" to="." method="_on_door_mouse_entered"]
 [connection signal="mouse_exited" from="door" to="." method="_on_door_mouse_exited"]
 [connection signal="mouse_entered" from="closet" to="." method="_on_closet_mouse_entered"]
@@ -489,3 +525,8 @@ mesh = SubResource("BoxMesh_tsjya")
 [connection signal="timeout" from="enemies/deer/cooldown" to="enemies/deer" method="_on_cooldown_timeout"]
 [connection signal="timeout" from="enemies/deer/deathTimer" to="enemies/deer" method="_on_death_timer_timeout"]
 [connection signal="timeout" from="enemies/deer/windowTimer" to="enemies/deer" method="_on_window_timer_timeout"]
+[connection signal="timeout" from="enemies/santa/moveTimer" to="enemies/santa" method="_on_move_timer_timeout"]
+[connection signal="timeout" from="enemies/santa/deathTimer" to="enemies/santa" method="_on_death_timer_timeout"]
+[connection signal="timeout" from="enemies/santa/doorTimer" to="enemies/santa" method="_on_door_timer_timeout"]
+[connection signal="timeout" from="enemies/santa/flashTimer" to="enemies/santa" method="_on_flash_timer_timeout"]
+[connection signal="timeout" from="enemies/santa/hideTimer" to="enemies/santa" method="_on_hide_timer_timeout"]
