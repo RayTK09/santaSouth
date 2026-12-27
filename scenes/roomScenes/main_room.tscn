@@ -171,38 +171,38 @@ size = Vector2(81, 44)
 [node name="mainRoom" unique_id=527923921 instance=ExtResource("1_2sapw")]
 script = ExtResource("2_oh7aw")
 
-[node name="Cube_001" parent="." index="1" unique_id=461362496]
+[node name="Cube_001" parent="." index="1" unique_id=656735890]
 material_override = SubResource("StandardMaterial3D_yr6xb")
 
-[node name="Cube_002" parent="." index="2" unique_id=1745404332]
+[node name="Cube_002" parent="." index="2" unique_id=1255372638]
 material_override = SubResource("StandardMaterial3D_1o7w0")
 
-[node name="Cube_003" parent="." index="3" unique_id=1755066423]
+[node name="Cube_003" parent="." index="3" unique_id=918862192]
 material_override = ExtResource("2_1o7w0")
 
-[node name="Cube_004" parent="." index="4" unique_id=2101063125]
+[node name="Cube_004" parent="." index="4" unique_id=681852919]
 material_override = ExtResource("2_1o7w0")
 
-[node name="Cube_006" parent="." index="5" unique_id=1822782083]
+[node name="Cube_006" parent="." index="5" unique_id=1822765468]
 material_override = ExtResource("2_1o7w0")
 
-[node name="Plane" parent="." index="6" unique_id=1787692695]
+[node name="Plane" parent="." index="6" unique_id=797645587]
 material_override = ExtResource("3_14vbd")
 
-[node name="Plane_001" parent="." index="7" unique_id=1644935601]
+[node name="Plane_001" parent="." index="7" unique_id=489966436]
 transform = Transform3D(6, 0, 0, 0, 0, -5, 0, 1, 0, 1.8149586, 0, -4)
 material_override = ExtResource("4_oh7aw")
 
-[node name="Plane_002" parent="." index="8" unique_id=425261237]
+[node name="Plane_002" parent="." index="8" unique_id=12696787]
 material_override = ExtResource("4_oh7aw")
 
-[node name="Plane_003" parent="." index="9" unique_id=13387742]
+[node name="Plane_003" parent="." index="9" unique_id=1043350710]
 material_override = ExtResource("4_oh7aw")
 
-[node name="Plane_004" parent="." index="10" unique_id=582093261]
+[node name="Plane_004" parent="." index="10" unique_id=2140145776]
 material_override = ExtResource("4_oh7aw")
 
-[node name="Plane_005" parent="." index="11" unique_id=1335811542]
+[node name="Plane_005" parent="." index="11" unique_id=700891831]
 material_override = ExtResource("4_oh7aw")
 
 [node name="door" type="Node3D" parent="." index="12" unique_id=1769382183]

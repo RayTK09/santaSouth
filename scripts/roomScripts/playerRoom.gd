@@ -72,8 +72,6 @@ func _unhandled_input(_event: InputEvent) -> void:
 			animationPlayer.play("transition")
 			await animationPlayer.animation_finished
 			rotateCameraX(true)
-			await getRotateXTimer.timeout
-			
 			camera.position = travelPoints[locations.DOOR].global_position
 			playerLookAt = travelPoints[locations.DOOR].global_rotation.y
 			currentLocation = locations.DOOR
@@ -86,8 +84,6 @@ func _unhandled_input(_event: InputEvent) -> void:
 			animationPlayer.play("transition")
 			await animationPlayer.animation_finished
 			rotateCameraX(true)
-			await getRotateXTimer.timeout
-			
 			camera.position = travelPoints[locations.CLOSET].global_position
 			playerLookAt = lookAtDoor
 			currentLocation = locations.CLOSET
@@ -228,7 +224,7 @@ func doors():
 		locations.DOOR:
 			travelPoints[locations.DOOR].active = true
 		locations.CLOSET:
-			travelPoints[locations.DOOR].active = true
+			travelPoints[locations.CLOSET].active = true
 	
 	if Input.is_action_just_pressed("back"):
 		animationPlayer.play("transition")
@@ -240,9 +236,9 @@ func doors():
 		cameraFov = defaultFov
 		detectLightDoor.input_ray_pickable = true
 		detectLightCloset.input_ray_pickable = true
-		travelPoints[0].active = true
-		travelPoints[1].active = false
-		travelPoints[2].active = false
+		travelPoints[locations.COMPUTER].active = true
+		travelPoints[locations.DOOR].active = false
+		travelPoints[locations.CLOSET].active = false
 		light.show()
 
 

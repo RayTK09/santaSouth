@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 	
 	if aggression < 1: aggression = 1
 	
-	mesh.scale.y = aggression / 100
+	mesh.scale.y = float(aggression) / 100
 
 
 func _on_aggro_timer_timeout() -> void:

@@ -21,6 +21,7 @@ func _process(_delta: float) -> void:
 	if closetView.active and Input.is_action_just_pressed("lmb"):
 		animationPlayer.play("closet close")
 		doorClosed = true
+		print("closed")
 	elif closetView.active and Input.is_action_just_released("lmb"):
 		animationPlayer.play_backwards("closet close")
 		doorClosed = false

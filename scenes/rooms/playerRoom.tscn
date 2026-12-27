@@ -276,7 +276,7 @@ texture = ExtResource("7_tjruj")
 expand_mode = 1
 
 [node name="Timer" type="Timer" parent="Camera3D" unique_id=1242938059]
-wait_time = 0.4
+wait_time = 0.3
 one_shot = true
 
 [node name="mainRoom" parent="." unique_id=527923921 node_paths=PackedStringArray("doorView", "closetView") instance=ExtResource("1_p1j8t")]
