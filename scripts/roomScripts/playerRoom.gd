@@ -206,16 +206,19 @@ func lookAtWindows():
 			playerLookAt = leftWindow
 			camera.global_position.x += 1
 			flashlightLookAt = 0
+			light.position.z = 2
 		if Input.is_action_just_pressed("right") and !lookingAtWindow:
 			lookingAtWindow = true
 			playerLookAt = rightWindow
 			flashlightLookAt = -PI / 12
+			light.position.z = 1
 		
 		if lookingAtWindow and playerLookAt == leftWindow:
 			if Input.is_action_just_pressed("right"):
 				camera.global_position.x -= 1
 				playerLookAt = lookAtPc
 				lookingAtWindow = false
+				light.position.z = 0
 		if lookingAtWindow and playerLookAt == rightWindow:
 			if Input.is_action_just_pressed("left"):
 				playerLookAt = lookAtPc
@@ -252,6 +255,7 @@ func doors():
 			travelPoints[locations.DOOR].active = true
 		locations.CLOSET:
 			travelPoints[locations.CLOSET].active = true
+			light.position.z = 2
 	
 	if Input.is_action_just_pressed("back"):
 		animationPlayer.play("transition")
@@ -266,6 +270,7 @@ func doors():
 		travelPoints[locations.COMPUTER].active = true
 		travelPoints[locations.DOOR].active = false
 		travelPoints[locations.CLOSET].active = false
+		light.position.z = 0
 		light.show()
 
 
@@ -325,7 +330,7 @@ func showControls():
 
 
 func _on_door_mouse_entered() -> void:
-	flashlightLookAt = deg_to_rad(-15)
+	flashlightLookAt = deg_to_rad(-25)
 	mouseOnDoor = true
 
 
@@ -334,7 +339,7 @@ func _on_door_mouse_exited() -> void:
 
 
 func _on_closet_mouse_entered() -> void:
-	flashlightLookAt = deg_to_rad(5)
+	flashlightLookAt = deg_to_rad(10)
 	mouseOnCloset = true
 
 

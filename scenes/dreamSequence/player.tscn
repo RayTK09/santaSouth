@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b8avvpifxb8gv"]
+
+[ext_resource type="Texture2D" uid="uid://bswivfl0kvr3c" path="res://assets/sprites/lightCookie.png" id="1_44aee"]
+[ext_resource type="Script" uid="uid://d1oq1n2y7jxrm" path="res://scenes/dreamSequence/player.gd" id="1_ofiuw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_by8jb"]
+
+[node name="player" type="CharacterBody3D" unique_id=340610530]
+script = ExtResource("1_ofiuw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=273408681]
+shape = SubResource("CapsuleShape3D_by8jb")
+
+[node name="Yrotation" type="Node3D" parent="." unique_id=1439747137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Yrotation" unique_id=2051068396]
+fov = 90.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=478774280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+light_projector = ExtResource("1_44aee")
+shadow_enabled = true
+spot_range = 6.175741
+spot_angle = 41.877285
