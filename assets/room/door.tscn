@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dm3ske33eobwp"]
+
+[ext_resource type="PackedScene" uid="uid://bnfqak24fck03" path="res://assets/room/door.glb" id="1_j0yrk"]
+[ext_resource type="Material" uid="uid://bc5uyym7esqen" path="res://assets/materials/darkWood/Wood066_1K-JPG.tres" id="2_gn81y"]
+[ext_resource type="Material" path="res://assets/materials/metal/Metal061B_1K-JPG.tres" id="3_23sp3"]
+
+[node name="door" unique_id=942845863 instance=ExtResource("1_j0yrk")]
+
+[node name="Cube" parent="." index="0" unique_id=1299369358]
+material_override = ExtResource("2_gn81y")
+
+[node name="Cylinder" parent="." index="1" unique_id=655254533]
+material_override = ExtResource("3_23sp3")
+
+[node name="Quadsphere" parent="." index="2" unique_id=2086367170]
+material_override = ExtResource("3_23sp3")
+
+[node name="Quadsphere_001" parent="." index="3" unique_id=1408386952]
+material_override = ExtResource("3_23sp3")

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dyd77getfo1aj" path="res://assets/sprites/A.png" id="2_rwl3u"]
 [ext_resource type="Script" uid="uid://g28rfe5xv1sm" path="res://scripts/roomScripts/travelPoints.gd" id="3_57hns"]
 [ext_resource type="Texture2D" uid="uid://bifr1qgtr10av" path="res://assets/sprites/D.png" id="3_fx7ae"]
+[ext_resource type="Shader" uid="uid://cqyudnus0vkiw" path="res://scripts/shaders/playerRoom.gdshader" id="3_itk32"]
 [ext_resource type="Texture2D" uid="uid://dupq2jksgsbll" path="res://assets/sprites/S.png" id="4_fx7ae"]
 [ext_resource type="Texture2D" uid="uid://ci7rys466upw" path="res://assets/sprites/space.png" id="4_n3gpb"]
 [ext_resource type="Material" uid="uid://c8t106iei4ldw" path="res://assets/materials/pcScreenOff.tres" id="5_a4qgv"]
@@ -20,6 +21,11 @@
 [ext_resource type="Script" uid="uid://bfp1vjpdv7mq6" path="res://scripts/enemyScripts/santa.gd" id="17_tsjya"]
 [ext_resource type="AudioStream" uid="uid://gy2at8wp8qk2" path="res://assets/sounds/leftWindow.mp3" id="18_8h6qo"]
 [ext_resource type="AudioStream" uid="uid://doyad6e5ljs2f" path="res://assets/sounds/frontWindow.mp3" id="19_phemg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4r2g7"]
+shader = ExtResource("3_itk32")
+shader_parameter/block_size = 6
+shader_parameter/color_levels = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_tsjya"]
 font_size = 160
@@ -228,6 +234,15 @@ light_energy = 0.03
 light_indirect_energy = 0.0
 omni_range = 1.5
 omni_attenuation = 5.038
+
+[node name="ColorRect" type="ColorRect" parent="Camera3D" unique_id=1768680029]
+material = SubResource("ShaderMaterial_4r2g7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Control" type="Control" parent="Camera3D" unique_id=1265237849]
 layout_mode = 3

@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://ghuuumoc78fm"]
 
 [ext_resource type="PackedScene" uid="uid://dximp2lx07qxl" path="res://assets/room/mainRoom.glb" id="1_2sapw"]
-[ext_resource type="Material" path="res://assets/materials/darkWood/Wood066_1K-JPG.tres" id="2_1o7w0"]
+[ext_resource type="Material" uid="uid://bc5uyym7esqen" path="res://assets/materials/darkWood/Wood066_1K-JPG.tres" id="2_1o7w0"]
 [ext_resource type="Script" uid="uid://c11ueqpfygd1f" path="res://scripts/roomScripts/playerRoomAnimationController.gd" id="2_oh7aw"]
 [ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://assets/materials/lightWood/Wood083A_1K-JPG.tres" id="3_14vbd"]
 [ext_resource type="Material" uid="uid://wclwx01e3170" path="res://assets/materials/drywall/Wallpaper001A_1K-JPG.tres" id="4_oh7aw"]
+[ext_resource type="PackedScene" uid="uid://dm3ske33eobwp" path="res://assets/room/door.tscn" id="6_2v6oa"]
 [ext_resource type="FontFile" uid="uid://6cqh3fi7l10b" path="res://scenes/roomScenes/alarm clock.ttf" id="6_hqurk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yr6xb"]
@@ -18,9 +19,6 @@ albedo_color = Color(0.23753911, 0.23753914, 0.23753908, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4blc5"]
 albedo_color = Color(0.23753911, 0.23753914, 0.23753911, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yr6xb"]
-size = Vector3(0.09, 3.4437866, 2.069458)
 
 [sub_resource type="BoxMesh" id="BoxMesh_14vbd"]
 size = Vector3(0.09, 3.4437866, 0.60581815)
@@ -175,6 +173,18 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_xd2h4"]
 size = Vector2(81, 44)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2v6oa"]
+emission_shape_offset = Vector3(0, 3, 0)
+emission_shape_scale = Vector3(5, 1, 4)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 2)
+angle_min = -179.99998
+angle_max = 180.00002
+gravity = Vector3(0, -38, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_etlv3"]
+size = Vector3(0.1, 0.1, 0.1)
+
 [node name="mainRoom" unique_id=527923921 instance=ExtResource("1_2sapw")]
 script = ExtResource("2_oh7aw")
 
@@ -215,9 +225,8 @@ material_override = ExtResource("4_oh7aw")
 [node name="door" type="Node3D" parent="." index="12" unique_id=1769382183]
 transform = Transform3D(0.8427921, 0, 0.5382391, 0, 1, 0, -0.5382391, 0, 0.8427921, 4, 1.8000001, 3.4)
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="door" index="0" unique_id=815090239]
-transform = Transform3D(0.9999995, 0, 0, 0, 1, 0, 0, 0, 0.9999995, 0.009985924, -0.037248492, -0.99698925)
-mesh = SubResource("BoxMesh_yr6xb")
+[node name="doorMesh" parent="door" index="0" unique_id=942845863 instance=ExtResource("6_2v6oa")]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 8.742278e-08, 0, -1)
 
 [node name="rightClosetDoor" type="Node3D" parent="." index="13" unique_id=1384274189]
 transform = Transform3D(0.8424524, 0, 0.5387708, 0, 1, 0, -0.5387708, 0, 0.8424524, 4.050238, 1.8, -1.1868666)
@@ -291,5 +300,23 @@ horizontal_alignment = 2
 
 [node name="Timer" type="Timer" parent="." index="23" unique_id=1126991549]
 autostart = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." index="24" unique_id=248441387]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 9)
+amount = 50
+sub_emitter = NodePath(".")
+randomness = 0.52
+visibility_aabb = AABB(-4, -4, -4, 8, 18, 8)
+process_material = SubResource("ParticleProcessMaterial_2v6oa")
+draw_pass_1 = SubResource("BoxMesh_etlv3")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." index="25" unique_id=1975934286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.587549, 3, -5.811949)
+amount = 50
+sub_emitter = NodePath(".")
+randomness = 0.52
+visibility_aabb = AABB(-4, -4, -4, 8, 18, 8)
+process_material = SubResource("ParticleProcessMaterial_2v6oa")
+draw_pass_1 = SubResource("BoxMesh_etlv3")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

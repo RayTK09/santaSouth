@@ -108,7 +108,7 @@ func _process(_delta: float) -> void:
 	if playerLookAt == lookAtPc or hiding:
 		cameraSystem()
 		if Input.is_action_just_pressed("hide"):
-			if !hiding:
+			if !hiding and !cameraOn:
 				rotateCameraX(false)
 				await getRotateXTimer.timeout
 				camera.position = travelPoints[locations.TABLE].position
@@ -177,18 +177,19 @@ func rotateCameraX(lookingUp : bool):
 
 
 func cameraSystem():
-	if Input.is_action_just_pressed("camera") and !cameraOn:
-		cameraFov = onPcFov
-		cameraOn = true
-		pcScreen.hide()
-		camSideView.show()
-		camFrontView.hide()
-	elif Input.is_action_just_pressed("camera") and cameraOn:
-		cameraFov = defaultFov
-		cameraOn = false
-		pcScreen.show()
-		camSideView.hide()
-		camFrontView.hide()
+	if !hiding:
+		if Input.is_action_just_pressed("camera") and !cameraOn:
+			cameraFov = onPcFov
+			cameraOn = true
+			pcScreen.hide()
+			camSideView.show()
+			camFrontView.hide()
+		elif Input.is_action_just_pressed("camera") and cameraOn:
+			cameraFov = defaultFov
+			cameraOn = false
+			pcScreen.show()
+			camSideView.hide()
+			camFrontView.hide()
 	
 	if cameraOn:
 		if Input.is_action_just_pressed("left") and !camSideView.visible:

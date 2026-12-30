@@ -2,8 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://bswivfl0kvr3c" path="res://assets/sprites/lightCookie.png" id="1_44aee"]
 [ext_resource type="Script" uid="uid://d1oq1n2y7jxrm" path="res://scenes/dreamSequence/player.gd" id="1_ofiuw"]
+[ext_resource type="Shader" uid="uid://cqyudnus0vkiw" path="res://scripts/shaders/playerRoom.gdshader" id="2_hyl41"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_by8jb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3uoe8"]
+shader = ExtResource("2_hyl41")
+shader_parameter/block_size = 6
+shader_parameter/color_levels = 12
 
 [node name="player" type="CharacterBody3D" unique_id=340610530]
 script = ExtResource("1_ofiuw")
@@ -16,6 +22,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Yrotation" unique_id=2051068396]
 fov = 90.0
+
+[node name="ColorRect" type="ColorRect" parent="Yrotation" unique_id=1537083441]
+material = SubResource("ShaderMaterial_3uoe8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=478774280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
