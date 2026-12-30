@@ -2,6 +2,9 @@ Santa clauses brother, Santa south is coming to town! But don't be fooled, for h
 ### Christmas time means Christmas themed horror games. Don't you argree?
 although this will probably be worked on past that point...
 
+# link to the game
+https://github.com/RayTK09/santaSouth/releases/tag/alpha
+
 # how to play
 
 left click to interact and close doors, right click to use the flashlight.<br>
@@ -24,3 +27,11 @@ door knocking sfx - https://freesound.org/people/WakaProduction2018/sounds/43758
 glass knocking sfx - https://freesound.org/people/burkay/sounds/83136/<br>
 alarm clock font - https://fontmeme.com/fonts/alarm-clock-font/<br>
 santa south walk - https://freesound.org/people/marb7e/sounds/620334/
+
+# Screenshots
+<img width="1920" height="1078" alt="20261227151413" src="https://github.com/user-attachments/assets/390870fe-4e2f-4646-b200-a37e00478c57" />
+<img width="1920" height="1078" alt="20261227151406" src="https://github.com/user-attachments/assets/7204df30-daca-4eb6-8dea-a073a406031f" />
+<img width="1920" height="1080" alt="20261227151359" src="https://github.com/user-attachments/assets/9a7f598c-7403-4036-8c07-c09ca56f9fed" />
+<img width="1920" height="1080" alt="20261227151353" src="https://github.com/user-attachments/assets/41308361-de7b-4d0b-bf0d-564f56c1805e" />
+<img width="1920" height="1080" alt="20261227151349" src="https://github.com/user-attachments/assets/c3f03a8c-c632-4184-a306-2105cf741da7" />
+
