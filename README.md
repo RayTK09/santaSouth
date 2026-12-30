@@ -26,7 +26,9 @@ door opening sfx - [freesound.org/people/JakLocke/sounds/261110/](https://freeso
 door knocking sfx - https://freesound.org/people/WakaProduction2018/sounds/437589/<br>
 glass knocking sfx - https://freesound.org/people/burkay/sounds/83136/<br>
 alarm clock font - https://fontmeme.com/fonts/alarm-clock-font/<br>
-santa south walk - https://freesound.org/people/marb7e/sounds/620334/
+santa south walk - https://freesound.org/people/marb7e/sounds/620334/<br>
+metal texture - https://ambientcg.com/view?id=Metal061B<br>
+compression shader - https://godotshaders.com/shader/simulating-a-jpeg-effect/ (I know its under CC0 but it helped me alot) <br>
 
 # Screenshots
 <img width="1920" height="1078" alt="20261227151413" src="https://github.com/user-attachments/assets/390870fe-4e2f-4646-b200-a37e00478c57" />
