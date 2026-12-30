@@ -3,6 +3,19 @@
 [ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="1_2dsg7"]
 [ext_resource type="PackedScene" uid="uid://b8avvpifxb8gv" path="res://scenes/dreamSequence/player.tscn" id="2_ka0ac"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ka0ac"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_6pg2e"]
+sky_material = SubResource("ProceduralSkyMaterial_ka0ac")
+
+[sub_resource type="Environment" id="Environment_dwbmf"]
+background_mode = 2
+sky = SubResource("Sky_6pg2e")
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lvxji"]
 points = PackedVector3Array(5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5)
 
@@ -10,6 +23,9 @@ points = PackedVector3Array(5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5)
 size = Vector2(10, 10)
 
 [node name="dreamMap" type="Node3D" unique_id=823306617]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=90268620]
+environment = SubResource("Environment_dwbmf")
 
 [node name="floor" type="StaticBody3D" parent="." unique_id=92180704]
 
