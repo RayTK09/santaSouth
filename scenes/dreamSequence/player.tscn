@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8avvpifxb8gv"]
 
 [ext_resource type="Texture2D" uid="uid://bswivfl0kvr3c" path="res://assets/sprites/lightCookie.png" id="1_44aee"]
-[ext_resource type="Script" uid="uid://d1oq1n2y7jxrm" path="res://scenes/dreamSequence/player.gd" id="1_ofiuw"]
+[ext_resource type="Script" uid="uid://d1oq1n2y7jxrm" path="res://scripts/dreamScripts/player.gd" id="1_ofiuw"]
 [ext_resource type="Shader" uid="uid://cqyudnus0vkiw" path="res://scripts/shaders/playerRoom.gdshader" id="2_hyl41"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_by8jb"]

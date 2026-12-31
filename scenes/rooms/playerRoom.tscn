@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bfp1vjpdv7mq6" path="res://scripts/enemyScripts/santa.gd" id="17_tsjya"]
 [ext_resource type="AudioStream" uid="uid://gy2at8wp8qk2" path="res://assets/sounds/leftWindow.mp3" id="18_8h6qo"]
 [ext_resource type="AudioStream" uid="uid://doyad6e5ljs2f" path="res://assets/sounds/frontWindow.mp3" id="19_phemg"]
+[ext_resource type="PackedScene" uid="uid://c2xvf52vo6ddv" path="res://assets/characterModels/krampus.tscn" id="22_qgkm0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4r2g7"]
 shader = ExtResource("3_itk32")
@@ -202,16 +203,6 @@ _data = {
 }
 
 [sub_resource type="BoxMesh" id="BoxMesh_tsjya"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_lp5ol"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vm1hf"]
-emission_enabled = true
-emission = Color(1, 1, 1, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_u82jb"]
-material = SubResource("StandardMaterial3D_vm1hf")
-size = Vector2(0.5, 0.5)
 
 [node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
@@ -487,7 +478,7 @@ fov = 60.0
 
 [node name="SpotLight3D" type="SpotLight3D" parent="outsideAreas/cameras/SubViewport/window side" unique_id=975339689]
 transform = Transform3D(1, -1.1920929e-07, 1.4901161e-08, 2.9802322e-08, 1, 2.2351742e-08, 0, -3.7252903e-08, 1, 0.044624805, -0.09429574, -0.15219688)
-spot_range = 8.879019
+spot_range = 14.404094
 
 [node name="D" type="Sprite2D" parent="outsideAreas/cameras/SubViewport" unique_id=1930444419]
 position = Vector2(1200, 360)
@@ -510,7 +501,7 @@ fov = 60.0
 
 [node name="SpotLight3D" type="SpotLight3D" parent="outsideAreas/cameras/SubViewport2/window front" unique_id=2059519175]
 transform = Transform3D(1, 2.9802322e-08, 4.4703484e-08, 0, 0.9999999, 7.4505806e-08, 4.4703484e-08, -8.940697e-08, 0.99999994, 0.079157114, -0.16726494, -0.26997256)
-spot_range = 8.879019
+spot_range = 12.93265
 
 [node name="A" type="Sprite2D" parent="outsideAreas/cameras/SubViewport2" unique_id=690114239]
 position = Vector2(80, 360)
@@ -591,19 +582,15 @@ stream = ExtResource("19_phemg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
 script = ExtResource("17_tsjya")
 getRoot = NodePath("../..")
-aiLevel = 7
+aiLevel = 10
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="enemies/santa" unique_id=1247989199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0.5)
+[node name="krampus" parent="enemies/santa" unique_id=1099846412 instance=ExtResource("22_qgkm0")]
+transform = Transform3D(0.34811166, 0, 1.2991703, 0, 1.345, 0, -1.2991703, 0, 0.34811166, -3.7897344, -0.30658913, -0.6090415)
 visible = false
-mesh = SubResource("BoxMesh_lp5ol")
+currentState = 3
 
-[node name="state" type="MeshInstance3D" parent="enemies/santa/MeshInstance3D" unique_id=1103877497]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.5199356, 0.09999998, 0)
-mesh = SubResource("PlaneMesh_u82jb")
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="enemies/santa/MeshInstance3D" unique_id=1822389909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.5, -0.5)
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="enemies/santa/krampus" unique_id=1822389909]
+transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 0.4130566, -0.041932523, -1.999999)
 volume_db = 10.0
 unit_size = 20.0
 
@@ -616,10 +603,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 7.5)
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2, 0.5, 0.5)
 
 [node name="flash" type="Node3D" parent="enemies/santa/positions" unique_id=1723062161]
-transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -1.5, 1.1, -0.68038476)
+transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -1.5, -0.06407508, -0.68038476)
 
 [node name="door" type="Node3D" parent="enemies/santa/positions" unique_id=1159802566]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -4.1180925, 1.1, -0.6973939)
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -3.79, -0.307, -0.609)
 
 [node name="moveTimer" type="Timer" parent="enemies/santa" unique_id=84755577]
 wait_time = 10.0

@@ -6,10 +6,9 @@ extends Node3D
 @onready var flashTimer := $flashTimer
 @onready var doorTimer := $doorTimer
 @onready var hideTimer := $hideTimer
-@onready var lightIndicator := $MeshInstance3D/state
-@onready var mesh := $MeshInstance3D
+@onready var mesh := $krampus
 #sounds
-@onready var audioPlayer := $MeshInstance3D/AudioStreamPlayer3D
+@onready var audioPlayer := $krampus/AudioStreamPlayer3D
 @onready var atDoorSFX := load("res://assets/sounds/doorKnock.mp3")
 @onready var openDoorSFX := load("res://assets/sounds/doorOpen.mp3")
 @onready var closeDoorSFX := load("res://assets/sounds/doorClose.mp3")
@@ -72,13 +71,14 @@ func _on_move_timer_timeout() -> void:
 		match currentState:
 			states.HIDE:
 				mesh.position = getPositions[states.HIDE].position
-				lightIndicator.mesh.material.emission = Color(1.0, 0.235, 0.0, 1.0)
+				mesh.currentState = mesh.states.HIDE
 			states.FLASH:
 				mesh.position = getPositions[states.FLASH].position
-				lightIndicator.mesh.material.emission = Color(1.0, 1.0, 1.0, 1.0)
+				mesh.currentState = mesh.states.FLASH
 			states.DOOR:
 				mesh.position = getPositions[states.DOOR].position
-				lightIndicator.mesh.material.emission = Color(1.0, 0.0, 0.0, 1.0)
+				mesh.currentState = mesh.states.DOOR
+				
 
 
 func _on_death_timer_timeout() -> void:
