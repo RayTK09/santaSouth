@@ -60,6 +60,34 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(-2, 1.6, 2.7)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D/SpotLight3D:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+
+[sub_resource type="Animation" id="Animation_qgkm0"]
+resource_name = "lightsOut"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/SpotLight3D:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 2.0, 0.0, 4.0]
+}
 
 [sub_resource type="Animation" id="Animation_57hns"]
 resource_name = "transition"
@@ -92,6 +120,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c4w2b"]
 _data = {
 &"RESET": SubResource("Animation_xd2h4"),
+&"lightsOut": SubResource("Animation_qgkm0"),
 &"transition": SubResource("Animation_57hns")
 }
 
@@ -202,7 +231,15 @@ _data = {
 &"cam2Flash": SubResource("Animation_tsjya")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbvq8"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_tsjya"]
+material = SubResource("StandardMaterial3D_cbvq8")
+
+[sub_resource type="BoxMesh" id="BoxMesh_pkkag"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nj1ya"]
 
 [node name="Room" type="Node3D" unique_id=993962465 node_paths=PackedStringArray("cameras")]
 script = ExtResource("1_xd2h4")
@@ -402,6 +439,7 @@ transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 
 script = ExtResource("3_57hns")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=38412632]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_c4w2b")
 
 [node name="door" type="Area3D" parent="." unique_id=1519903517]
@@ -529,7 +567,7 @@ aiLevel = 5
 getRoot = NodePath("../..")
 
 [node name="Timer" type="Timer" parent="enemies/deer" unique_id=495574043]
-wait_time = 15.0
+wait_time = 20.0
 autostart = true
 
 [node name="cooldown" type="Timer" parent="enemies/deer" unique_id=1864473979]
@@ -541,7 +579,7 @@ wait_time = 15.0
 one_shot = true
 
 [node name="windowTimer" type="Timer" parent="enemies/deer" unique_id=2133056590]
-wait_time = 4.0
+wait_time = 2.0
 one_shot = true
 
 [node name="walls" type="Node" parent="enemies/deer" unique_id=186196547]
@@ -561,12 +599,12 @@ mesh = SubResource("BoxMesh_tsjya")
 [node name="windowSide" type="MeshInstance3D" parent="enemies/deer/windows" unique_id=822484695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5999999, 1.7, 4.799999)
 visible = false
-mesh = SubResource("BoxMesh_tsjya")
+mesh = SubResource("BoxMesh_pkkag")
 
 [node name="windowFront" type="MeshInstance3D" parent="enemies/deer/windows" unique_id=971394676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7000003, 1.9000001, -0.69999695)
 visible = false
-mesh = SubResource("BoxMesh_tsjya")
+mesh = SubResource("BoxMesh_nj1ya")
 
 [node name="audioPlayers" type="Node" parent="enemies/deer" unique_id=645337462]
 
@@ -589,8 +627,8 @@ transform = Transform3D(0.34811166, 0, 1.2991703, 0, 1.345, 0, -1.2991703, 0, 0.
 visible = false
 currentState = 3
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="enemies/santa/krampus" unique_id=1822389909]
-transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, 0.4130566, -0.041932523, -1.999999)
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="enemies/santa" unique_id=1822389909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2442837, 0.9820117, -1.8418953)
 volume_db = 10.0
 unit_size = 20.0
 
@@ -600,13 +638,13 @@ unit_size = 20.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 7.5)
 
 [node name="hide" type="Node3D" parent="enemies/santa/positions" unique_id=58768580]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2, 0.5, 0.5)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2, 0.005313158, 0.5)
 
 [node name="flash" type="Node3D" parent="enemies/santa/positions" unique_id=1723062161]
 transform = Transform3D(0.25881898, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881898, -1.5, -0.06407508, -0.68038476)
 
 [node name="door" type="Node3D" parent="enemies/santa/positions" unique_id=1159802566]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -3.79, -0.307, -0.609)
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -3.6808646, -0.307, -0.908847)
 
 [node name="moveTimer" type="Timer" parent="enemies/santa" unique_id=84755577]
 wait_time = 10.0

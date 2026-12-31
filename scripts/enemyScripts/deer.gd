@@ -90,3 +90,4 @@ func _on_window_timer_timeout() -> void:
 	deathTimer.stop()
 	cooldownTimer.start()
 	getWindowPositions[chooseSide].hide()
+	%AnimationPlayer.play("lightsOut")

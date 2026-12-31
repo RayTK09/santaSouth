@@ -8,7 +8,7 @@ extends Node3D
 @onready var hideTimer := $hideTimer
 @onready var mesh := $krampus
 #sounds
-@onready var audioPlayer := $krampus/AudioStreamPlayer3D
+@onready var audioPlayer := $AudioStreamPlayer3D
 @onready var atDoorSFX := load("res://assets/sounds/doorKnock.mp3")
 @onready var openDoorSFX := load("res://assets/sounds/doorOpen.mp3")
 @onready var closeDoorSFX := load("res://assets/sounds/doorClose.mp3")
@@ -56,7 +56,7 @@ func _process(_delta: float) -> void:
 			audioPlayer.play()
 	
 	if !hideTimer.is_stopped() and !getRoot.hiding:
-		pass
+		getRoot.dead = true
 	
 
 
@@ -99,6 +99,7 @@ func _on_flash_timer_timeout() -> void:
 	mesh.hide()
 	currentState = states.IDLE
 	moveTimer.start()
+	%AnimationPlayer.play("lightsOut")
 
 
 func _on_hide_timer_timeout() -> void:
