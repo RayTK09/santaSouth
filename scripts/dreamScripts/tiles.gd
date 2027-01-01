@@ -1,4 +1,5 @@
 extends Node3D
+class_name tile
 
 @onready var getConnectors := $connectors.get_children()
 @onready var checkCollisions := $checkCollisions
@@ -12,8 +13,10 @@ func _ready() -> void:
 		connectors[i] = false
 	
 	await get_tree().physics_frame
-	if checkCollisions.get_overlapping_bodies().size() > 1:
+	await get_tree().physics_frame
+	if checkCollisions.get_overlapping_areas().size() > 1:
 		queue_free()
+		print("deleted")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

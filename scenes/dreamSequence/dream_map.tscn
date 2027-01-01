@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://j2c3sr83ly55"]
 
+[ext_resource type="Script" uid="uid://dockerc1f1wps" path="res://scripts/dreamScripts/mapGenerator.gd" id="1_dwbmf"]
 [ext_resource type="PackedScene" uid="uid://kawyupegstdd" path="res://scenes/dreamSequence/tiles/starting_room.tscn" id="2_6pg2e"]
 [ext_resource type="PackedScene" uid="uid://b8avvpifxb8gv" path="res://scenes/dreamSequence/player.tscn" id="2_ka0ac"]
 [ext_resource type="PackedScene" uid="uid://xgordeiicrkc" path="res://scenes/dreamSequence/tiles/hallway.tscn" id="3_6pg2e"]
@@ -18,6 +19,7 @@ background_mode = 2
 sky = SubResource("Sky_6pg2e")
 
 [node name="dreamMap" type="Node3D" unique_id=823306617]
+script = ExtResource("1_dwbmf")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=90268620]
 environment = SubResource("Environment_dwbmf")
@@ -27,5 +29,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="startingRoom" parent="." unique_id=1176994429 instance=ExtResource("2_6pg2e")]
 
-[node name="hallway" parent="." unique_id=996061121 instance=ExtResource("3_6pg2e")]
+[node name="tiles" type="Node" parent="." unique_id=1849780541]
+
+[node name="hallway" parent="tiles" unique_id=996061121 instance=ExtResource("3_6pg2e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
