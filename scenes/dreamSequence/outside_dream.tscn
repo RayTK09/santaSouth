@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfrwug2507vcy"]
+
+[ext_resource type="PackedScene" uid="uid://bmggar66tbruq" path="res://assets/room/outsideDream.glb" id="1_7tow1"]
+[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="2_c6sm6"]
+
+[node name="outsideDream" unique_id=461537823 instance=ExtResource("1_7tow1")]
+
+[node name="Plane" parent="." index="0" unique_id=1779794317]
+surface_material_override/0 = ExtResource("2_c6sm6")

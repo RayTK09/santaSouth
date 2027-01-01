@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3guyt7rs7idh"]
+
+[ext_resource type="PackedScene" uid="uid://cpijkwgsb0fpm" path="res://assets/room/dreamTiles/hallway.gltf" id="1_6d5de"]
+[ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://assets/materials/lightWood/Wood083A_1K-JPG.tres" id="2_62uwv"]
+[ext_resource type="Material" uid="uid://b402aj672b2ed" path="res://assets/materials/walls.tres" id="3_u56qk"]
+
+[node name="hallway" unique_id=1031083544 instance=ExtResource("1_6d5de")]
+
+[node name="floor" parent="." index="0" unique_id=1969631045]
+surface_material_override/0 = ExtResource("2_62uwv")
+
+[node name="wall" parent="." index="1" unique_id=1720656828]
+surface_material_override/0 = ExtResource("3_u56qk")
+
+[node name="wall2" parent="." index="2" unique_id=1362184428]
+surface_material_override/0 = ExtResource("3_u56qk")
+
+[node name="ceiling" parent="." index="3" unique_id=1528101882]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 4, 0)
+surface_material_override/0 = ExtResource("3_u56qk")

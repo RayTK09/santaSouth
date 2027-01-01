@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://j2c3sr83ly55"]
 
-[ext_resource type="Material" uid="uid://cthbon0yga270" path="res://assets/materials/snow/Snow010A_1K-JPG.tres" id="1_2dsg7"]
+[ext_resource type="PackedScene" uid="uid://kawyupegstdd" path="res://scenes/dreamSequence/tiles/starting_room.tscn" id="2_6pg2e"]
 [ext_resource type="PackedScene" uid="uid://b8avvpifxb8gv" path="res://scenes/dreamSequence/player.tscn" id="2_ka0ac"]
+[ext_resource type="PackedScene" uid="uid://xgordeiicrkc" path="res://scenes/dreamSequence/tiles/hallway.tscn" id="3_6pg2e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ka0ac"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -16,25 +17,15 @@ sky_material = SubResource("ProceduralSkyMaterial_ka0ac")
 background_mode = 2
 sky = SubResource("Sky_6pg2e")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lvxji"]
-points = PackedVector3Array(18, 0, 18, 18, 0, -18, -18, 0, 18, -18, 0, -18)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_x7p2l"]
-size = Vector2(36, 36)
-
 [node name="dreamMap" type="Node3D" unique_id=823306617]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=90268620]
 environment = SubResource("Environment_dwbmf")
 
-[node name="floor" type="StaticBody3D" parent="." unique_id=92180704]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=2074362553]
-shape = SubResource("ConvexPolygonShape3D_lvxji")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=2047552706]
-material_override = ExtResource("1_2dsg7")
-mesh = SubResource("PlaneMesh_x7p2l")
-
 [node name="player" parent="." unique_id=340610530 instance=ExtResource("2_ka0ac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="startingRoom" parent="." unique_id=1176994429 instance=ExtResource("2_6pg2e")]
+
+[node name="hallway" parent="." unique_id=996061121 instance=ExtResource("3_6pg2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)

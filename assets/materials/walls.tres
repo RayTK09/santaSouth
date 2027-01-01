@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b402aj672b2ed"]
+
+[ext_resource type="Texture2D" uid="uid://bsj6v288eldvy" path="res://assets/materials/drywall/Wallpaper001A_1K-JPG_Color.jpg" id="1_0oxb0"]
+[ext_resource type="Texture2D" uid="uid://driyh0tfe3eft" path="res://assets/materials/drywall/Wallpaper001A_1K-JPG_Displacement.jpg" id="2_n5xuc"]
+[ext_resource type="Texture2D" uid="uid://3jllcvq0mv7j" path="res://assets/materials/drywall/Wallpaper001A_1K-JPG_NormalGL.jpg" id="3_wbpeb"]
+[ext_resource type="Texture2D" uid="uid://bhr5i5twfl8ui" path="res://assets/materials/drywall/Wallpaper001A_1K-JPG_Roughness.jpg" id="4_3yewi"]
+
+[resource]
+albedo_texture = ExtResource("1_0oxb0")
+roughness_texture = ExtResource("4_3yewi")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("3_wbpeb")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("2_n5xuc")
+uv1_scale = Vector3(2, 2, 2)

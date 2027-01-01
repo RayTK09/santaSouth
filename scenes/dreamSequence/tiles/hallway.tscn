@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://xgordeiicrkc"]
+
+[ext_resource type="PackedScene" uid="uid://b3guyt7rs7idh" path="res://scenes/dreamSequence/tiles/meshes/hallway.tscn" id="1_fto4n"]
+[ext_resource type="Script" uid="uid://b8wegftw7juq" path="res://scripts/dreamScripts/tiles.gd" id="1_lw7s8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7uomx"]
+size = Vector3(4, 4, 7)
+
+[node name="hallway" type="Node3D" unique_id=996061121]
+script = ExtResource("1_lw7s8")
+
+[node name="hallway" parent="." unique_id=1031083544 instance=ExtResource("1_fto4n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="connectors" type="Node" parent="." unique_id=1996408526]
+
+[node name="connector" type="Node3D" parent="connectors" unique_id=1510698115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="checkCollisions" type="Area3D" parent="." unique_id=1858211213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="checkCollisions" unique_id=2075557650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_7uomx")

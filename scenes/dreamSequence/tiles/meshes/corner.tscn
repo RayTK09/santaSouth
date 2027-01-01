@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://2xhlnx3tw5gr"]
+
+[ext_resource type="PackedScene" uid="uid://ba8ybtpt412p6" path="res://assets/room/dreamTiles/cornerHallLeft.gltf" id="1_hhss6"]
+[ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://assets/materials/lightWood/Wood083A_1K-JPG.tres" id="2_wjkle"]
+[ext_resource type="Material" uid="uid://b402aj672b2ed" path="res://assets/materials/walls.tres" id="3_013a5"]
+
+[node name="corner" unique_id=2002970838 instance=ExtResource("1_hhss6")]
+
+[node name="floor" parent="." index="0" unique_id=885821656]
+surface_material_override/0 = ExtResource("2_wjkle")
+
+[node name="ceiling" parent="." index="1" unique_id=242701910]
+surface_material_override/0 = ExtResource("3_013a5")
+
+[node name="wall" parent="." index="2" unique_id=781139285]
+surface_material_override/0 = ExtResource("3_013a5")
+
+[node name="wall2" parent="." index="3" unique_id=1394313278]
+surface_material_override/0 = ExtResource("3_013a5")

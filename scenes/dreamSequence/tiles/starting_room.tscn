@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://kawyupegstdd"]
+
+[ext_resource type="PackedScene" uid="uid://l4u2ygyt8nqe" path="res://assets/room/dreamTiles/startingRoom.gltf" id="1_w51we"]
+[ext_resource type="Material" uid="uid://b402aj672b2ed" path="res://assets/materials/walls.tres" id="2_4tx41"]
+[ext_resource type="Texture2D" uid="uid://cq1br1o7121cf" path="res://assets/materials/lightWood/Wood083A_1K-JPG_Color.jpg" id="3_cj6ev"]
+[ext_resource type="Texture2D" uid="uid://7lrn6817ju2k" path="res://assets/materials/lightWood/Wood083A_1K-JPG_Displacement.jpg" id="4_xuy4i"]
+[ext_resource type="Texture2D" uid="uid://cajelk3d8qucv" path="res://assets/materials/lightWood/Wood083A_1K-JPG_NormalGL.jpg" id="5_j2gk3"]
+[ext_resource type="Texture2D" uid="uid://ckgsad7j5adyc" path="res://assets/materials/lightWood/Wood083A_1K-JPG_Roughness.jpg" id="6_nntk0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo5e4"]
+albedo_texture = ExtResource("3_cj6ev")
+roughness_texture = ExtResource("6_nntk0")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("5_j2gk3")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("4_xuy4i")
+uv1_scale = Vector3(0.105, 0.105, 0.105)
+
+[node name="startingRoom" unique_id=1176994429 instance=ExtResource("1_w51we")]
+
+[node name="ceiling" parent="." index="0" unique_id=1138348836]
+surface_material_override/0 = ExtResource("2_4tx41")
+
+[node name="floor" parent="." index="1" unique_id=1965470543]
+material_override = SubResource("StandardMaterial3D_fo5e4")
+
+[node name="wall" parent="." index="2" unique_id=531576090]
+surface_material_override/0 = ExtResource("2_4tx41")
+
+[node name="wall2" parent="." index="3" unique_id=1770757667]
+surface_material_override/0 = ExtResource("2_4tx41")
+
+[node name="wall3" parent="." index="4" unique_id=1465405791]
+surface_material_override/0 = ExtResource("2_4tx41")
+
+[node name="wall4" parent="." index="5" unique_id=1785554761]
+surface_material_override/0 = ExtResource("2_4tx41")
+
+[node name="wall5" parent="." index="6" unique_id=2143395682]
+material_override = ExtResource("2_4tx41")

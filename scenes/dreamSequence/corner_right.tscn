@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c7vea6bjlla56"]
+
+[ext_resource type="PackedScene" uid="uid://2xhlnx3tw5gr" path="res://scenes/dreamSequence/tiles/meshes/corner.tscn" id="1_biop7"]
+[ext_resource type="Script" uid="uid://b8wegftw7juq" path="res://scripts/dreamScripts/tiles.gd" id="1_pdget"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pdget"]
+size = Vector3(4, 4, 7)
+
+[node name="cornerRight" type="Node3D" unique_id=1309399582]
+script = ExtResource("1_pdget")
+
+[node name="corner" parent="." unique_id=2002970838 instance=ExtResource("1_biop7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999999, 0, -6)
+
+[node name="connectors" type="Node" parent="." unique_id=6250689]
+
+[node name="connector" type="Node3D" parent="connectors" unique_id=1341030624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="checkCollisions" type="Area3D" parent="." unique_id=1443646021]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999999, 0, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="checkCollisions" unique_id=1946908215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_pdget")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="checkCollisions" unique_id=853325260]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9999999, 2, -2)
+shape = SubResource("BoxShape3D_pdget")
