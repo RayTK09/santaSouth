@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bxmqi64nj32bd"]
+
+[ext_resource type="PackedScene" uid="uid://ctafqhvo3nih8" path="res://scenes/dreamSequence/tiles/meshes/end.tscn" id="1_22sb6"]
+
+[node name="hallEnd" type="Node3D" unique_id=1794910665]
+
+[node name="end" parent="." unique_id=427681794 instance=ExtResource("1_22sb6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.371139e-08, 0, -1.5)

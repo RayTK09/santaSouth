@@ -11,9 +11,9 @@ extends Node3D
 var spawnedTiles : int = 0
 
 var tileTypes := {
-	"hallway" : 0.6,
-	"cornerLeft" : 0.7,
-	"cornerRight" : 0.8,
+	"hallway" : 0.4,
+	"cornerLeft" : 0.5,
+	"cornerRight" : 0.6,
 	"T Intersection" : 0.9,
 }
 
@@ -25,8 +25,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if spawnedTiles < mapSize:
-		generateMap()
+	#if spawnedTiles < mapSize:
+	pass
 
 
 func generateMap():
@@ -36,6 +36,9 @@ func generateMap():
 		for x in checkTile.connectors.size():
 			if checkTile.connectors.get(x) == false:
 				validTiles.append(checkTile)
+	
+	if validTiles == []:
+		return
 	
 	var chooseRandom := randi_range(0, validTiles.size() - 1)
 	var chooseConnector := randi_range(0, validTiles[chooseRandom].getConnectors.size() - 1)
@@ -59,3 +62,16 @@ func chooseTile(random) -> Node:
 		return tTile.instantiate()
 	else:
 		return hallwayTile.instantiate()
+
+
+func hallwayEnds():
+	var validTiles := []
+	for y in getTiles.get_children().size():
+		var checkTile : tile = getTiles.get_children()[y]
+		for x in checkTile.connectors.size():
+			if checkTile.connectors.get(x) == false:
+				validTiles.append(checkTile)
+
+
+func _on_timer_timeout() -> void:
+	generateMap()

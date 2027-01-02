@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	if checkCollisions.get_overlapping_areas().size() > 1:
+	if checkCollisions.get_overlapping_areas().size() > 0:
 		queue_free()
 		print("deleted")
 	print(connectors.size())

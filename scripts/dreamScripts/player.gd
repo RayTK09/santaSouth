@@ -56,7 +56,7 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if currentState == playerStates.PLAY:
 		# Add the gravity.
-		if not is_on_floor():
+		if not is_on_floor() and motion_mode != MotionMode.MOTION_MODE_FLOATING:
 			velocity += get_gravity() * delta
 		
 		
