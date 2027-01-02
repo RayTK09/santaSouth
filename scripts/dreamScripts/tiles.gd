@@ -17,6 +17,7 @@ func _ready() -> void:
 	if checkCollisions.get_overlapping_areas().size() > 1:
 		queue_free()
 		print("deleted")
+	print(connectors.size())
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

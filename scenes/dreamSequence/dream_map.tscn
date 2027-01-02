@@ -2,30 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dockerc1f1wps" path="res://scripts/dreamScripts/mapGenerator.gd" id="1_dwbmf"]
 [ext_resource type="PackedScene" uid="uid://kawyupegstdd" path="res://scenes/dreamSequence/tiles/starting_room.tscn" id="2_6pg2e"]
-[ext_resource type="PackedScene" uid="uid://b8avvpifxb8gv" path="res://scenes/dreamSequence/player.tscn" id="2_ka0ac"]
 [ext_resource type="PackedScene" uid="uid://xgordeiicrkc" path="res://scenes/dreamSequence/tiles/hallway.tscn" id="3_6pg2e"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ka0ac"]
-sky_top_color = Color(0, 0, 0, 1)
-sky_horizon_color = Color(0, 0, 0, 1)
-ground_bottom_color = Color(0, 0, 0, 1)
-ground_horizon_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Sky" id="Sky_6pg2e"]
-sky_material = SubResource("ProceduralSkyMaterial_ka0ac")
-
-[sub_resource type="Environment" id="Environment_dwbmf"]
-background_mode = 2
-sky = SubResource("Sky_6pg2e")
+[sub_resource type="BoxShape3D" id="BoxShape3D_6pg2e"]
+size = Vector3(9, 1, 8)
 
 [node name="dreamMap" type="Node3D" unique_id=823306617]
 script = ExtResource("1_dwbmf")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=90268620]
-environment = SubResource("Environment_dwbmf")
-
-[node name="player" parent="." unique_id=340610530 instance=ExtResource("2_ka0ac")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="startingRoom" parent="." unique_id=1176994429 instance=ExtResource("2_6pg2e")]
 
@@ -33,3 +16,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="hallway" parent="tiles" unique_id=996061121 instance=ExtResource("3_6pg2e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1770091269]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 35, -20)
+fov = 100.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1452573598]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1835070342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.5)
+shape = SubResource("BoxShape3D_6pg2e")

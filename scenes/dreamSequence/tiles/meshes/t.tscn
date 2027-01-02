@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ck2ts1j8aprjx"]
+
+[ext_resource type="PackedScene" uid="uid://wayfqhsnsfon" path="res://assets/room/dreamTiles/tIntersect.gltf" id="1_qcwro"]
+[ext_resource type="Material" uid="uid://bimisvd0s25b5" path="res://assets/materials/lightWood/Wood083A_1K-JPG.tres" id="2_81jdl"]
+[ext_resource type="Material" uid="uid://b402aj672b2ed" path="res://assets/materials/walls.tres" id="3_61lbb"]
+
+[node name="T" unique_id=1755803548 instance=ExtResource("1_qcwro")]
+
+[node name="floor" parent="." index="0" unique_id=2020101720]
+surface_material_override/0 = ExtResource("2_81jdl")
+
+[node name="ceiling" parent="." index="1" unique_id=284277916]
+material_override = ExtResource("3_61lbb")
+
+[node name="wall" parent="." index="2" unique_id=614690358]
+surface_material_override/0 = ExtResource("3_61lbb")
+
+[node name="wall2" parent="." index="3" unique_id=318307534]
+material_override = ExtResource("3_61lbb")
+
+[node name="wall3" parent="." index="4" unique_id=1502824084]
+material_override = ExtResource("3_61lbb")

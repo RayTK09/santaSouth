@@ -12,10 +12,10 @@ script = ExtResource("1_ukgnv")
 [node name="corner" parent="." unique_id=2002970838 instance=ExtResource("1_fk2yk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 
-[node name="connectors" type="Node" parent="." unique_id=120099499]
+[node name="connectors" type="Node3D" parent="." unique_id=1082237185]
 
 [node name="connector" type="Node3D" parent="connectors" unique_id=1596965780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+transform = Transform3D(-1.172251e-07, 0, 1, 0, 1, 0, -1, 0, -1.172251e-07, -6, 0, -6)
 
 [node name="checkCollisions" type="Area3D" parent="." unique_id=594724815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
